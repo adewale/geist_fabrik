@@ -256,6 +256,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `benchmarks/perf_before_after.py` cover before/after measurement.
 
 ### Fixed
+- Forced journal writes now scope cleanup to the writer's generation under
+  the database lock. New writes commit a per-date generation with the
+  suggestion rows so recovery can restore an earlier edit even when the
+  rewritten suggestions are identical or empty. Pending files from older
+  versions still use the previous row comparison.
+- The plugin timeout ends before the host records success. A deadline during
+  status persistence or logging can no longer count the same result twice.
+- Same-day creation bursts now order notes by vault-relative path, so
+  indexing order no longer changes the result. Bursts over 100 notes keep
+  the full count and cite the first 100, within the host's reference limit.
 - A block-reference link written with a space before an empty heading marker
   (`[[Note #^id]]`) no longer yields the target `"Note "` with a trailing space;
   re-parsing a rendered link now returns the same link.
