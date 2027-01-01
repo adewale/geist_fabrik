@@ -1,5 +1,7 @@
 """Process-boundary recovery tests for journal/database reconciliation."""
 
+import hashlib
+import json
 import sqlite3
 import subprocess
 import sys
@@ -18,8 +20,10 @@ def _suggestion(text: str) -> Suggestion:
     return Suggestion(text=text, notes=[], geist_id="process-test")
 
 
-def _crash_overwrite(vault_path: Path, db_path: Path) -> None:
-    """Exit a second writer after replacing the journal but before SQLite commits."""
+def _crash_overwrite(
+    vault_path: Path, db_path: Path, *, empty: bool = False, after_commit: bool = False
+) -> None:
+    """Kill a writer after replacement, on either side of SQLite's commit."""
     child_code = textwrap.dedent(
         """
         import os
@@ -40,22 +44,127 @@ def _crash_overwrite(vault_path: Path, db_path: Path) -> None:
             real_install(self, temporary_path, session_path, **kwargs)
             os._exit(73)
 
-        JournalWriter._install_staged_file = install_then_exit
+        if sys.argv[3] == "committed":
+            JournalWriter._cleanup_committed = lambda *args: os._exit(73)
+        else:
+            JournalWriter._install_staged_file = install_then_exit
+        rows = [] if sys.argv[4] == "empty" else [
+            Suggestion(text="new", notes=[], geist_id="process-test")
+        ]
         JournalWriter(vault_path, vault.db).write_session(
             datetime(2025, 1, 2),
-            [Suggestion(text="new", notes=[], geist_id="process-test")],
+            rows,
             overwrite=True,
         )
         """
     )
     child = subprocess.run(
-        [sys.executable, "-c", child_code, str(vault_path), str(db_path)],
+        [
+            sys.executable,
+            "-c",
+            child_code,
+            str(vault_path),
+            str(db_path),
+            "committed" if after_commit else "uncommitted",
+            "empty" if empty else "nonempty",
+        ],
         check=False,
         capture_output=True,
         text=True,
         timeout=30,
     )
     assert child.returncode == 73, child.stderr
+
+
+@pytest.mark.parametrize("empty", [True, False])
+@pytest.mark.parametrize("after_commit", [False, True])
+def test_same_rows_do_not_hide_commit_boundary(
+    tmp_path: Path, empty: bool, after_commit: bool
+) -> None:
+    """Only a committed overwrite may consume the prior hand-edited journal."""
+    vault_path = tmp_path / "vault"
+    vault_path.mkdir()
+    db_path = tmp_path / "vault.db"
+    setup = Vault(vault_path, db_path)
+    try:
+        writer = JournalWriter(vault_path, setup.db)
+        rows = [] if empty else [_suggestion("new")]
+        session = writer.write_session(datetime(2025, 1, 2), rows)
+        generated = session.read_bytes()
+        edited = generated + b"\nHandwritten annotation.\n"
+        session.write_bytes(edited)
+        pending, backup = writer._pending_paths(session)
+    finally:
+        setup.close()
+
+    _crash_overwrite(vault_path, db_path, empty=empty, after_commit=after_commit)
+    assert session.read_bytes() == generated
+    assert pending.exists() and backup.read_bytes() == edited
+    recovered = Vault(vault_path, db_path)
+    try:
+        JournalWriter(vault_path, recovered.db)
+        assert session.read_bytes() == (generated if after_commit else edited)
+        assert not pending.exists() and not backup.exists()
+    finally:
+        recovered.close()
+
+
+def test_recovery_of_identical_bytes_can_resume_after_restore(tmp_path: Path) -> None:
+    """A crash after backup restoration leaves only the original and pending files."""
+    vault_path = tmp_path / "vault"
+    vault_path.mkdir()
+    vault = Vault(vault_path)
+    try:
+        writer = JournalWriter(vault_path, vault.db)
+        date = datetime(2025, 1, 2)
+        session = writer.write_session(date, [])
+        original = session.read_bytes()
+        digest = hashlib.sha256(original).hexdigest()
+        pending, backup = writer._write_pending_record(
+            session,
+            had_old_file=True,
+            expected_database_hash=writer._expected_state_hash(date, []),
+            expected_file_hash=digest,
+            old_file_hash=digest,
+            generation="a" * 32,
+        )
+        assert not backup.exists()
+        JournalWriter(vault_path, vault.db)
+        assert session.read_bytes() == original
+        assert not pending.exists()
+    finally:
+        vault.close()
+
+
+@pytest.mark.parametrize("generation", [None, "g" * 32, 1])
+def test_invalid_generation_preserves_recovery_files(tmp_path: Path, generation: object) -> None:
+    vault_path = tmp_path / "vault"
+    vault_path.mkdir()
+    vault = Vault(vault_path)
+    try:
+        writer = JournalWriter(vault_path, vault.db)
+        session = writer.write_session(datetime(2025, 1, 2), [])
+        pending, backup = writer._pending_paths(session)
+        backup.write_bytes(b"old")
+        pending.write_text(
+            json.dumps(
+                {
+                    "version": 2,
+                    "session": session.name,
+                    "generation": generation,
+                    "had_old_file": True,
+                    "expected_database_hash": "a" * 64,
+                    "expected_file_hash": "b" * 64,
+                    "old_file_hash": "c" * 64,
+                }
+            )
+        )
+        with pytest.raises(RuntimeError, match="Invalid journal recovery record"):
+            JournalWriter(vault_path, vault.db)
+        assert pending.exists() and backup.read_bytes() == b"old"
+        assert not vault.db.in_transaction
+    finally:
+        vault.close()
 
 
 def test_journal_recovers_after_process_exits_between_file_replace_and_commit(
