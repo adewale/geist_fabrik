@@ -14,6 +14,7 @@ from pathlib import Path
 from .config import GEIST_JOURNAL_DIR
 from .models import Suggestion
 from .path_safety import PathSafetyError, ensure_contained
+from .sqlite_transaction import owned_transaction
 from .suggestion_limits import validate_session_suggestions
 
 logger = logging.getLogger(__name__)
@@ -318,11 +319,13 @@ class JournalWriter:
         expected_file_hash: str,
         old_file_hash: str | None,
         descriptor: int | None = None,
+        generation: str | None = None,
     ) -> tuple[Path, Path]:
         pending_path, backup_path = self._pending_paths(session_path)
         record = {
             "version": _PENDING_VERSION,
             "session": session_path.name,
+            "generation": generation,
             "had_old_file": had_old_file,
             "expected_database_hash": expected_database_hash,
             "expected_file_hash": expected_file_hash,
@@ -362,6 +365,32 @@ class JournalWriter:
         ):
             raise RuntimeError(f"Invalid journal recovery record: {pending_path}")
         return record
+
+    def _cleanup_committed(
+        self, session_path: Path, descriptor: int | None, generation: str
+    ) -> None:
+        """Clean up only our own record, serialized with writes and recovery.
+
+        Committing releases SQLite's writer lock. Another writer can recover
+        this record and reuse *both* names before we resume, even for an
+        identical suggestion list. Never check ownership outside the lock.
+        """
+        pending, backup = self._pending_paths(session_path)
+        try:
+            with owned_transaction(self.db, "JournalWriter cleanup"):
+                self._assert_journal_identity(descriptor)
+                if self._read_sibling(pending, descriptor) is None:
+                    return
+                record = self._read_pending_record(pending, session_path, descriptor)
+                if record.get("generation") != generation:
+                    return
+                self._unlink_sibling(backup, descriptor)
+                self._unlink_sibling(pending, descriptor)
+                self._fsync_journal(descriptor)
+        except (OSError, sqlite3.Error, RuntimeError, PathSafetyError) as exc:
+            # The publication already committed. A busy writer or interrupted
+            # cleanup leaves the record for ordinary locked recovery.
+            logger.warning("Could not remove journal recovery files: %s", exc)
 
     def _recover_pending_locked(self, session_path: Path, descriptor: int | None = None) -> None:
         """Reconcile one pending write while this connection owns the DB lock."""
@@ -466,6 +495,7 @@ class JournalWriter:
         journal_descriptor = self._open_journal_descriptor()
         try:
             self._assert_journal_identity(journal_descriptor)
+            generation = secrets.token_hex(16)
             content = self._format_session_note(date, suggestions, mode).encode("utf-8")
             expected_database_hash = self._expected_state_hash(date, suggestions)
             expected_file_hash = _hash_bytes(content)
@@ -474,7 +504,6 @@ class JournalWriter:
             if journal_descriptor is not None:
                 os.close(journal_descriptor)
             raise
-        transaction_active = False
         replaced = False
         pending_created = False
         existed = False
@@ -482,7 +511,6 @@ class JournalWriter:
         pending_path, backup_path = self._pending_paths(session_path)
         try:
             self.db.execute("BEGIN IMMEDIATE")
-            transaction_active = True
             self._recover_pending_locked(session_path, journal_descriptor)
 
             old_content = self._read_sibling(session_path, journal_descriptor)
@@ -501,6 +529,7 @@ class JournalWriter:
                 expected_file_hash=expected_file_hash,
                 old_file_hash=old_file_hash,
                 descriptor=journal_descriptor,
+                generation=generation,
             )
             pending_created = True
             self._assert_journal_identity(journal_descriptor)
@@ -526,24 +555,16 @@ class JournalWriter:
             self._fsync_journal(journal_descriptor)
             self._assert_journal_identity(journal_descriptor)
             self.db.commit()
-            transaction_active = False
-            try:
-                self._unlink_sibling(backup_path, journal_descriptor)
-                self._unlink_sibling(pending_path, journal_descriptor)
-                self._fsync_journal(journal_descriptor)
-            except OSError as cleanup_error:
-                # Recovery sees matching DB/file hashes and safely removes these later.
-                logger.warning("Could not remove journal recovery files: %s", cleanup_error)
-            return session_path
         except BaseException as original_error:
+            # A commit may raise after being durably applied, and SQLite may
+            # auto-rollback a failed transaction. In either case the lock has
+            # gone. Leave recovery to the next writer under its own lock.
+            if not self.db.in_transaction:
+                raise
             restore_error: OSError | None = None
             rollback_error: sqlite3.Error | None = None
             conflict_error: RuntimeError | None = None
-            database_committed = (
-                not self.db.in_transaction
-                and self._database_state_hash(date.strftime("%Y-%m-%d")) == expected_database_hash
-            )
-            if replaced and not database_committed:
+            if replaced:
                 try:
                     current_content = self._read_sibling(session_path, journal_descriptor)
                     current_file_hash = (
@@ -575,20 +596,17 @@ class JournalWriter:
                         )
                 except OSError as exc:
                     restore_error = exc
-            if not database_committed and (transaction_active or self.db.in_transaction):
+            # Delete only while still holding the original write lock.
+            try:
+                if restore_error is None and conflict_error is None and pending_created:
+                    self._unlink_sibling(backup_path, journal_descriptor)
+                    self._unlink_sibling(pending_path, journal_descriptor)
+                    self._fsync_journal(journal_descriptor)
+            finally:
                 try:
                     self.db.rollback()
                 except sqlite3.Error as exc:
                     rollback_error = exc
-            if (
-                restore_error is None
-                and conflict_error is None
-                and pending_created
-                and not database_committed
-            ):
-                self._unlink_sibling(backup_path, journal_descriptor)
-                self._unlink_sibling(pending_path, journal_descriptor)
-                self._fsync_journal(journal_descriptor)
             if conflict_error is not None:
                 raise conflict_error from original_error
             if restore_error is not None or rollback_error is not None:
@@ -597,6 +615,9 @@ class JournalWriter:
                     f"restore={restore_error!r}, rollback={rollback_error!r}"
                 ) from original_error
             raise
+        else:
+            self._cleanup_committed(session_path, journal_descriptor, generation)
+            return session_path
         finally:
             self._unlink_sibling(temporary_path, journal_descriptor)
             if journal_descriptor is not None:
