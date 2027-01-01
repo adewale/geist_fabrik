@@ -1029,7 +1029,8 @@ class VaultContext:
 
         Returns:
             Dictionary mapping date strings (YYYY-MM-DD) to lists of notes
-            created on that date, sorted by note count descending
+            created on that date. Days sort by decreasing count then date.
+            Notes within a day sort by their full vault-relative paths.
         """
         journal_filter = f"WHERE NOT path GLOB '{_JOURNAL_PREFIX}*'" if exclude_journal else ""
 
@@ -1050,7 +1051,9 @@ class VaultContext:
         for row in cursor.fetchall():
             date_str, paths_str = row
             if paths_str:
-                paths = paths_str.split("\x1f")
+                # GROUP_CONCAT has no guaranteed input order. A fresh index
+                # can observe a different directory order on the same vault.
+                paths = sorted(paths_str.split("\x1f"))
                 # Batch load notes for efficiency
                 notes_map = self.vault.get_notes_batch(paths)
                 # Preserve order and filter out None
