@@ -9,12 +9,14 @@ disabled in a prior session stays disabled in the next).
 
 import sqlite3
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import cast
 
 import pytest
 
-from geistfabrik.geist_executor import GeistExecutor
+from geistfabrik.geist_executor import GeistExecutor, GeistTimeoutError
 from geistfabrik.geist_status import GeistStatusStore
 from geistfabrik.schema import SCHEMA_VERSION, get_schema_version, init_db, migrate_schema
 from geistfabrik.vault_context import VaultContext
@@ -144,6 +146,47 @@ def _stub_context() -> VaultContext:
 
 
 class TestExecutorPersistence:
+    def test_deadline_at_scope_exit_records_only_timeout(self, tmp_path, monkeypatch):
+        """Deliver the deadline on the last step of a successful timed block."""
+        store = GeistStatusStore(init_db(None))
+        store.record_failure("race", "earlier failure", max_failures=3)
+        _write_geist(tmp_path, "race", GOOD_GEIST)
+        executor = GeistExecutor(tmp_path, max_failures=3, status_store=store)
+        executor.load_geists()
+
+        @contextmanager
+        def expire_on_exit(seconds: int) -> Iterator[None]:
+            yield
+            raise GeistTimeoutError("deadline at scope exit")
+
+        monkeypatch.setattr("geistfabrik.geist_executor._alarm_timeout", expire_on_exit)
+        assert executor.execute_geist("race", _stub_context()) == []
+        assert [entry["status"] for entry in executor.execution_log] == ["error"]
+        assert executor.execution_log[0]["error_type"] == "timeout"
+        assert [p.status for p in executor.execution_profiles] == ["timeout"]
+        assert store.load()["race"].failure_count == 2
+        assert executor.geists["race"].failure_count == 2
+
+    def test_status_error_after_success_cannot_record_another_outcome(self, tmp_path, monkeypatch):
+        """An uncertain status commit must propagate to the host."""
+        store = GeistStatusStore(init_db(None))
+        store.record_failure("race", "earlier failure", max_failures=3)
+        _write_geist(tmp_path, "race", GOOD_GEIST)
+        executor = GeistExecutor(tmp_path, max_failures=3, status_store=store)
+        executor.load_geists()
+        record_success = store.record_success
+
+        def interrupted(geist_id: str) -> None:
+            record_success(geist_id)
+            raise sqlite3.OperationalError("interrupted after commit")
+
+        monkeypatch.setattr(store, "record_success", interrupted)
+        with pytest.raises(sqlite3.OperationalError, match="interrupted after commit"):
+            executor.execute_geist("race", _stub_context())
+        assert store.load()["race"].failure_count == 0
+        assert executor.execution_log == []
+        assert executor.execution_profiles == []
+
     def test_disabled_state_persists_into_a_new_executor(self, tmp_path):
         db = init_db(None)
         store = GeistStatusStore(db)

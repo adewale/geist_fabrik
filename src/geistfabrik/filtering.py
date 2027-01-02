@@ -17,11 +17,13 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from itertools import chain
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from .config import (
+    GEIST_JOURNAL_DIR,
     SIMILARITY_HISTORY_CHUNK,
     SIMILARITY_SUGGESTION_CHUNK,
     get_default_filter_config,
@@ -68,6 +70,8 @@ class SuggestionFilter:
         db: sqlite3.Connection,
         embedding_computer: EmbeddingComputer,
         config: dict[str, Any] | None = None,
+        *,
+        vault_path: Path | None = None,
     ):
         """Initialise filter with database and configuration.
 
@@ -75,7 +79,9 @@ class SuggestionFilter:
             db: SQLite database connection
             embedding_computer: For computing suggestion embeddings
             config: Filtering configuration dict
+            vault_path: Resolve template and configured directory aliases in this vault
         """
+        self.vault_path = vault_path
         self.db = db
         self.embedding_computer = embedding_computer
         self.config = config or self._default_config()
@@ -185,9 +191,10 @@ class SuggestionFilter:
         # Folder prefixes whose notes must never surface in suggestions
         # (e.g. "Private/", "People/"). Spec: filtering.boundary.exclude_paths.
         boundary = self.config.get("boundary", {})
-        eligibility = SourceEligibility(
+        prefixes = (
             tuple(boundary.get("exclude_paths", []) or []) if boundary.get("enabled", True) else ()
         )
+        eligibility = SourceEligibility((f"{GEIST_JOURNAL_DIR}/", *prefixes), root=self.vault_path)
 
         index = NoteLinkIndex(
             self.db.execute("SELECT path, title, is_virtual, source_file, entry_date FROM notes")

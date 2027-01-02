@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from . import markdown_parser, source_eligibility, topic_grammar, topic_selection, topic_text
-from .config import GEIST_JOURNAL_DIR
+from .journal_paths import JOURNAL_PREFIXES
 from .source_eligibility import SourceEligibility
 from .topic_selection import MAX_TOPIC_CHARS as MAX_TOPIC_CHARS
 from .topic_selection import MAX_TOPICS as MAX_TOPICS
@@ -60,12 +60,18 @@ def _content_digest(content: str) -> str:
 class TopicIndex:
     """Transactional derived storage. Geists access it through VaultContext."""
 
-    def __init__(self, db: sqlite3.Connection, exclude_paths: Sequence[str] = ()):
+    def __init__(
+        self,
+        db: sqlite3.Connection,
+        exclude_paths: Sequence[str] = (),
+        *,
+        journal_prefixes: tuple[str, ...] = JOURNAL_PREFIXES,
+        root: Path | None = None,
+    ):
         self.db = db
-        self.exclude_paths = tuple(sorted(set(exclude_paths)))
-        self._eligibility = SourceEligibility(
-            (*self.exclude_paths, GEIST_JOURNAL_DIR + "/", "_geistfabrik/")
-        )
+        self.exclude_paths = tuple(sorted(set((*exclude_paths, *journal_prefixes))))
+        self._eligibility = SourceEligibility((*self.exclude_paths, "_geistfabrik/"), root=root)
+        self.exclude_paths = tuple(sorted(set(self._eligibility.exclude_paths)))
 
     def _excluded(self, path: str, source_file: str | None = None) -> bool:
         return not self._eligibility.allows(path, source_file)

@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from geistfabrik.models import Note
     from geistfabrik.vault_context import VaultContext
 
+from geistfabrik.config import MAX_SUGGESTION_NOTES
 from geistfabrik.models import Suggestion
 
 # More notes "created" on one day than max(MIN_IMPORT_SIZE, IMPORT_SHARE of the
@@ -95,12 +96,14 @@ def suggest(vault: "VaultContext") -> list["Suggestion"]:
     if not notes:
         return []
 
-    # Get obsidian link text for each note (handles both regular and virtual notes)
+    # The import threshold can exceed the host's per-suggestion limit.
+    # Keep the full count but only name rewrites among the cited notes.
+    notes = notes[:MAX_SUGGESTION_NOTES]
     note_links = [note.link_text for note in notes]
 
     # Limit to showing first 8 notes to avoid overwhelming output
     display_links = note_links[:8]
-    more_count = len(note_links) - len(display_links)
+    more_count = count - len(display_links)
 
     # Build note list for suggestion text
     title_list = ", ".join([f"[[{link}]]" for link in display_links])
@@ -121,7 +124,7 @@ def suggest(vault: "VaultContext") -> list["Suggestion"]:
     return [
         Suggestion(
             text=text,
-            notes=note_links,  # All notes (obsidian links), not just displayed ones
+            notes=note_links,
             geist_id="creation_burst",
         )
     ]

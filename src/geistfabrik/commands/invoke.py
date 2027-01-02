@@ -519,7 +519,10 @@ class InvokeCommand(BaseCommand):
         filter_config = config.filtering.to_filter_config() if config else None
         with self._session.computer.share_model() as embedding_computer:
             suggestion_filter = SuggestionFilter(
-                self._vault.db, embedding_computer, config=filter_config
+                self._vault.db,
+                embedding_computer,
+                config=filter_config,
+                vault_path=self._vault.vault_path,
             )
             filtered, report = suggestion_filter.filter_all_with_report(suggestions, session_date)
         self.print(f"Filtered to {len(filtered)} suggestions")

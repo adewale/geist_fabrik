@@ -5,6 +5,7 @@ import sys
 from dataclasses import asdict
 from typing import Any
 
+from ..journal_paths import geist_journal_prefixes
 from ..topic_selection import explain_topics
 from ..topics import TopicIndex
 from ..vault import Vault
@@ -30,7 +31,12 @@ class TopicsCommand(BaseCommand):
             return 1
         vault = context.vault
         vault.sync(rebuild_topics=self.args.rebuild)
-        index = TopicIndex(vault.db, context.config.filtering.exclude_paths)
+        index = TopicIndex(
+            vault.db,
+            context.config.filtering.exclude_paths,
+            journal_prefixes=geist_journal_prefixes(vault.vault_path),
+            root=vault.vault_path,
+        )
         with index.read_snapshot():
             report = self._report(vault, index)
         if self.args.json:

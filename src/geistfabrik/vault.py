@@ -6,16 +6,19 @@ import json
 import logging
 import os
 import sqlite3
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from .config import MAX_NOTE_BYTES, semantic_cache_key
-from .config_loader import GeistFabrikConfig, load_config
+from .config import GEIST_JOURNAL_DIR, MAX_NOTE_BYTES, semantic_cache_key
+from .config_loader import GeistFabrikConfig, LexicalAnalysisConfig, load_config
 from .date_collection import is_date_collection_note, split_date_collection_note
+from .journal_paths import geist_journal_prefixes
 from .lexical_index import LexicalIndex
 from .markdown_parser import (
     MarkdownLimitError,
+    ParsedMarkdown,
     declared_creation_date,
     declared_modification_date,
     parse_markdown,
@@ -23,6 +26,7 @@ from .markdown_parser import (
 from .models import Link, Note, NoteLinkIndex
 from .path_safety import PathSafetyError, ensure_contained
 from .schema import init_db
+from .source_eligibility import folder_aliases
 from .sqlite_transaction import owned_transaction
 from .topics import TopicIndex
 
@@ -87,19 +91,28 @@ class Vault:
         self._source_candidates: set[str] = set()
         self._source_observations: dict[str, tuple[Path, os.stat_result]] = {}
 
-    def _is_excluded_from_date_collection(self, rel_path: str) -> bool:
+    def _is_excluded_from_date_collection(self, rel_path: str, aliases: tuple[str, ...]) -> bool:
         """Check if file should be excluded from date-collection detection.
 
         Args:
             rel_path: Relative path from vault root
+            aliases: Additional spellings of configured directory components
 
         Returns:
             True if file matches any exclude pattern
         """
-        for pattern in self.config.date_collection.exclude_files:
+        for pattern in (*self.config.date_collection.exclude_files, *aliases):
             if fnmatch.fnmatch(rel_path, pattern):
                 return True
         return False
+
+    def lexical_options(self) -> LexicalAnalysisConfig:
+        """Include folder aliases in the policy so old term counts are rechecked."""
+        options = self.config.lexical_analysis
+        aliases = folder_aliases(
+            self.vault_path, (f"{GEIST_JOURNAL_DIR}/", "_geistfabrik/", *options.exclude_paths)
+        )
+        return replace(options, exclude_paths=[*options.exclude_paths, *aliases])
 
     def sync(self, *, rebuild_topics: bool = False) -> int:
         """Incrementally update the database as one exception-atomic unit.
@@ -117,11 +130,17 @@ class Vault:
                 with owned_transaction(self.db, "Vault.sync"):
                     self._topic_sync_errors = {}
                     self._topic_source_identities = {}
-                    lexical = LexicalIndex(self.db, self.config.lexical_analysis, datetime.now(UTC))
+                    journal_prefixes = geist_journal_prefixes(self.vault_path)
+                    lexical = LexicalIndex(
+                        self.db,
+                        self.lexical_options(),
+                        datetime.now(UTC),
+                        journal_prefixes=journal_prefixes,
+                    )
+                    md_files = self._discover_markdown_files()
                     rebuild_lexical = (
                         lexical.prepare() if self.config.lexical_analysis_enabled else False
                     )
-                    md_files = self._discover_markdown_files()
                     processed_count = self._sync_discovered_files(md_files)
                     self._delete_missing_notes(md_files)
                     # Timestamp evidence after reading sources, rather than before
@@ -153,7 +172,12 @@ class Vault:
                         lexical.pause()
                     # Lexical capture can be expensive. Validate immediately before
                     # commit so edits during that work roll back and retry everything.
-                    TopicIndex(self.db, self.config.filtering.exclude_paths).synchronize(
+                    TopicIndex(
+                        self.db,
+                        self.config.filtering.exclude_paths,
+                        journal_prefixes=journal_prefixes,
+                        root=self.vault_path,
+                    ).synchronize(
                         rebuild=rebuild_topics,
                         source_errors=self._topic_sync_errors,
                         source_identities=self._topic_source_identities,
@@ -278,13 +302,14 @@ class Vault:
             "CREATE TEMP TABLE IF NOT EXISTS _lexical_unconfirmed_sources (path TEXT PRIMARY KEY)"
         )
         self.db.execute("DELETE FROM _lexical_unconfirmed_sources")
+        aliases = folder_aliases(self.vault_path, self.config.date_collection.exclude_files)
         for md_file, resolved_file, initial_stat in md_files:
             rel_path = str(md_file.relative_to(self.vault_path))
             file_mtime = initial_stat.st_mtime
 
             # Check if file needs to be processed
             # For regular notes, check by path; for journals (virtual entries), check by source_file
-            source_fingerprint = self._source_fingerprint(initial_stat)
+            source_fingerprint = self._source_fingerprint(initial_stat, aliases)
             cursor = self.db.execute(
                 "SELECT source_fingerprint FROM notes WHERE path = ? OR source_file = ? LIMIT 1",
                 (rel_path, rel_path),
@@ -332,9 +357,10 @@ class Vault:
             # A date the note declares (frontmatter `created:` / `modified:` /
             # `updated:`, or a dated file name) is authoritative; file
             # timestamps are only an estimate.
-            declared_modified = declared_modification_date(content)
+            parsed = ParsedMarkdown.parse(content)
+            declared_modified = declared_modification_date(content, parsed=parsed)
             modified = declared_modified or datetime.fromtimestamp(stat.st_mtime)
-            declared_created = declared_creation_date(rel_path, content)
+            declared_created = declared_creation_date(rel_path, content, parsed=parsed)
             created = declared_created or self._estimate_created(stat, declared_modified)
 
             # Check if this is a date-collection note (if enabled and not excluded)
@@ -342,11 +368,12 @@ class Vault:
             try:
                 is_collection = (
                     dc_config.enabled
-                    and not self._is_excluded_from_date_collection(rel_path)
+                    and not self._is_excluded_from_date_collection(rel_path, aliases)
                     and is_date_collection_note(
                         content,
                         min_sections=dc_config.min_sections,
                         date_threshold=dc_config.date_threshold,
+                        parsed=parsed,
                     )
                 )
             except MarkdownLimitError as exc:
@@ -363,7 +390,9 @@ class Vault:
                 # updated in place so their historical session embeddings survive;
                 # only entries that disappeared from the source are deleted.
                 try:
-                    virtual_notes = split_date_collection_note(rel_path, content, created, modified)
+                    virtual_notes = split_date_collection_note(
+                        rel_path, content, created, modified, parsed=parsed
+                    )
                 except MarkdownLimitError as exc:
                     self._topic_sync_errors[rel_path] = "source exceeds Markdown parser limit"
                     logger.warning("Skipping structurally dense note %s: %s", rel_path, exc)
@@ -375,7 +404,9 @@ class Vault:
             else:
                 # Regular note - parse markdown
                 try:
-                    title, clean_content, links, tags = parse_markdown(rel_path, content)
+                    title, clean_content, links, tags = parse_markdown(
+                        rel_path, content, parsed=parsed
+                    )
                 except MarkdownLimitError as exc:
                     self._topic_sync_errors[rel_path] = "source exceeds Markdown parser limit"
                     logger.warning("Skipping structurally dense note %s: %s", rel_path, exc)
@@ -401,6 +432,7 @@ class Vault:
                     links,
                     tags,
                     created_is_declared=declared_created is not None,
+                    parsed=parsed,
                 )
 
                 processed_count += 1
@@ -445,7 +477,7 @@ class Vault:
             stat.st_ctime_ns,
         )
 
-    def _source_fingerprint(self, stat: os.stat_result) -> str:
+    def _source_fingerprint(self, stat: os.stat_result, aliases: tuple[str, ...]) -> str:
         """Key parsed rows by source identity, parser revision, and settings.
 
         Reclassification must occur even when only date-collection settings
@@ -458,7 +490,9 @@ class Vault:
         ``modified:``/``updated:``; (v7) preserves virtual-entry indentation.
         No schema migration is needed.
         """
-        settings = json.dumps(self.config.date_collection.to_dict(), sort_keys=True)
+        options = self.config.date_collection.to_dict()
+        options["exclude_files"] = [*self.config.date_collection.exclude_files, *aliases]
+        settings = json.dumps(options, sort_keys=True)
         config_digest = hashlib.sha256(settings.encode()).hexdigest()
         stat_key = ":".join(str(value) for value in self._stat_signature(stat))
         return f"parser-v7:{config_digest}:{stat_key}"
@@ -540,6 +574,7 @@ class Vault:
         tags: list[str],
         *,
         created_is_declared: bool = False,
+        parsed: ParsedMarkdown | None = None,
     ) -> None:
         """Update a note and its relationships in the database.
 
@@ -559,6 +594,7 @@ class Vault:
             is_virtual=False,
             source_file=None,
             entry_date=None,
+            _parsed_source=parsed,
         )
         # Delegate to the full update method
         self._update_note_from_object(
