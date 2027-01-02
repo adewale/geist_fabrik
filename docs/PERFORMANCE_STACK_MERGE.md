@@ -61,5 +61,12 @@ commands and embedding integration.
 - Both artifact passes and isolated installed-wheel smoke passed, including real
   offline inference and both CLI entry points. The dependency lock was unchanged.
 
-The original feature PR #96 remains separate from these performance merges and
-retains its feature-quality review gates before a merge to `main`.
+## Forwarding to main
+
+PR #96 was merged independently into `main` at
+`7e638b80931f16d08eb4b5c68f0d117fb8887771` while the performance integration was
+being validated. Its tree matches the topic baseline `abc14c8`. After merging
+#104 into the topic branch, a follow-up PR forwards the performance stack to
+`main`. This does not change the runtime, dependencies or model files relative
+to the validated integration commit `56b1e07`; only merge ancestry and this
+provenance note change.
