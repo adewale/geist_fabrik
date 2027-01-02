@@ -1,5 +1,7 @@
 """Base command class providing shared infrastructure for CLI commands."""
 
+from __future__ import annotations
+
 import logging
 import sys
 from abc import ABC, abstractmethod
@@ -7,6 +9,7 @@ from argparse import Namespace
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from ..config import (
     DEFAULT_GEIST_TIMEOUT,
@@ -14,13 +17,15 @@ from ..config import (
     DEFAULT_SESSION_EMBEDDING_RETENTION,
 )
 from ..config_loader import GeistFabrikConfig, load_config
-from ..embeddings import Session
 from ..function_registry import FunctionRegistry
 from ..metadata_system import MetadataLoader
 from ..path_safety import ensure_contained
 from ..session_time import normalise_session_date
 from ..vault import Vault
-from ..vault_context import VaultContext
+
+if TYPE_CHECKING:
+    from ..embeddings import Session
+    from ..vault_context import VaultContext
 
 logger = logging.getLogger(__name__)
 
@@ -344,6 +349,10 @@ class BaseCommand(ABC):
         Returns:
             ExecutionContext with session and VaultContext ready
         """
+        # Indexing/inspection commands share this base but do not create sessions.
+        from ..embeddings import Session
+        from ..vault_context import VaultContext
+
         session_date = normalise_session_date(session_date)
         vault = cmd_ctx.vault
         config = cmd_ctx.config

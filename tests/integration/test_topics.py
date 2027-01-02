@@ -59,7 +59,7 @@ def test_explanation_does_not_extract_an_excluded_note(
 def test_inspection_is_model_free_clean_json_and_preserves_source(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    import geistfabrik.commands.base as base
+    import geistfabrik.embeddings as embeddings
 
     path = _vault_path(tmp_path)
     config_dir = path / "_geistfabrik"
@@ -70,7 +70,7 @@ def test_inspection_is_model_free_clean_json_and_preserves_source(
     def forbidden_model(*_args: Any, **_kwargs: Any) -> None:
         raise AssertionError("topic inspection must not construct an embedding session")
 
-    monkeypatch.setattr(base, "Session", forbidden_model)
+    monkeypatch.setattr(embeddings, "Session", forbidden_model)
     assert _run(path, "--json", "--verbose") == 0
     captured = capsys.readouterr()
     report = json.loads(captured.out)
