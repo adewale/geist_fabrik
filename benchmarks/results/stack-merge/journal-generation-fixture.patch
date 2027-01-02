@@ -1,0 +1,19 @@
+--- scripts/benchmark_filter_model.py
++++ scripts/benchmark_filter_model.py
+@@ -257,0 +258,13 @@
++    # The current writer persists a random recovery generation. Supply an
++    # identical generation input to both arms without changing production code.
++    import secrets
++    from types import SimpleNamespace
++    journal_tokens = 0
++
++    def journal_token_hex(size):
++        nonlocal journal_tokens
++        if size == 16:
++            journal_tokens += 1
++            return hashlib.sha256(f"{name}:{journal_tokens}".encode()).hexdigest()[:32]
++        return secrets.token_hex(size)
++
+@@ -258,0 +272,2 @@
++        stack.enter_context(patch.object(import_module("geistfabrik.journal_writer"), "secrets",
++                                        SimpleNamespace(token_hex=journal_token_hex)))

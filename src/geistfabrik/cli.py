@@ -11,17 +11,9 @@ import argparse
 import logging
 import sys
 from collections.abc import Callable
+from importlib import import_module
+from typing import TYPE_CHECKING
 
-from .commands import (
-    BaseCommand,
-    InitCommand,
-    InvokeCommand,
-    StatsCommand,
-    TestAllCommand,
-    TestCommand,
-    TopicsCommand,
-    ValidateCommand,
-)
 from .config import (
     MAX_GEIST_TIMEOUT,
     MAX_SESSION_SUGGESTIONS,
@@ -29,6 +21,9 @@ from .config import (
     MIN_SESSION_SUGGESTIONS,
 )
 from .default_geists import TOTAL_GEIST_COUNT
+
+if TYPE_CHECKING:
+    from .commands import BaseCommand
 
 
 def bounded_int(name: str, minimum: int, maximum: int) -> Callable[[str], int]:
@@ -366,16 +361,15 @@ def _add_topics_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentP
     parser.add_argument("--verbose", "-v", action="store_true")
 
 
-# Command registry mapping command names to their classes
-# Using a concrete type for each command to avoid abstract instantiation issues
-COMMANDS: dict[str, type[BaseCommand]] = {
-    "init": InitCommand,
-    "invoke": InvokeCommand,
-    "test": TestCommand,
-    "test-all": TestAllCommand,
-    "stats": StatsCommand,
-    "validate": ValidateCommand,
-    "topics": TopicsCommand,
+# Resolve implementations after parsing: help and invalid arguments need no runtime stack.
+COMMANDS: dict[str, str] = {
+    "init": "InitCommand",
+    "invoke": "InvokeCommand",
+    "test": "TestCommand",
+    "test-all": "TestAllCommand",
+    "stats": "StatsCommand",
+    "validate": "ValidateCommand",
+    "topics": "TopicsCommand",
 }
 
 
@@ -417,12 +411,15 @@ def main() -> int:
     _configure_logging(args)
 
     # Get command class from registry
-    command_class = COMMANDS.get(args.command)
-    if command_class is None:
+    command_name = COMMANDS.get(args.command)
+    if command_name is None:
         print(f"Unknown command: {args.command}", file=sys.stderr)
         return 1
 
     # Create and run the command
+    command_class: type[BaseCommand] = getattr(
+        import_module(".commands", __package__), command_name
+    )
     command = command_class(args)
     return command.run()
 
