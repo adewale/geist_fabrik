@@ -88,6 +88,9 @@ def test_source_cache_hits_do_not_shrink_filter_batches_or_cross_filter_calls() 
         assert source.text_cache.hits == 0
         assert source.text_cache.misses == 1
     assert model.calls == [(["overlap"], 32), (["overlap", "new"], 2), (["overlap", "new"], 2)]
+    # The owner's batch-sensitive cached vector must survive both filter passes.
+    np.testing.assert_array_equal(source.compute_semantic("overlap"), [7, 1])
+    assert len(model.calls) == 3
 
 
 def test_loaded_borrower_keeps_model_alive_after_source_close() -> None:

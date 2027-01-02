@@ -134,6 +134,8 @@ def worker(checkout, vault, case_index, output):
     }
     real_constructor = embeddings.SentenceTransformer
     real_compute = embeddings.EmbeddingComputer.compute_batch_semantic
+    real_encode = real_constructor.encode
+    real_forward = real_constructor.forward
 
     def cache_stats(computer):
         cache = computer.text_cache
@@ -163,32 +165,27 @@ def worker(checkout, vault, case_index, output):
                 "device": str(model.device),
             }
         )
-        actual_encode = model.encode
-        actual_forward = model.forward
-
-        def forward(features, *forward_args, **forward_options):
-            record["tensor_batches"].append(
-                {
-                    "phase": phase,
-                    "features": {
-                        key: array_receipt(value.detach().cpu().numpy())
-                        for key, value in features.items()
-                    },
-                }
-            )
-            return actual_forward(features, *forward_args, **forward_options)
-
-        model.forward = forward
-
-        def encode(texts, **encode_options):
-            value = actual_encode(texts, **encode_options)
-            record["encode_calls"].append(
-                {"phase": phase, "texts": texts, "options": encode_options, **array_receipt(value)}
-            )
-            return value
-
-        model.encode = encode
         return model
+
+    # Observe class methods without retaining bound methods/models in closures.
+    def forward(model, features, *forward_args, **forward_options):
+        record["tensor_batches"].append(
+            {
+                "phase": phase,
+                "features": {
+                    key: array_receipt(value.detach().cpu().numpy())
+                    for key, value in features.items()
+                },
+            }
+        )
+        return real_forward(model, features, *forward_args, **forward_options)
+
+    def encode(model, texts, **encode_options):
+        value = real_encode(model, texts, **encode_options)
+        record["encode_calls"].append(
+            {"phase": phase, "texts": texts, "options": encode_options, **array_receipt(value)}
+        )
+        return value
 
     def compute(computer, texts, batch_size=32):
         before = cache_stats(computer)
@@ -264,6 +261,8 @@ def worker(checkout, vault, case_index, output):
                 patch.object(import_module("geistfabrik." + module), "datetime", Clock)
             )
         stack.enter_context(patch.object(embeddings, "SentenceTransformer", load_model))
+        stack.enter_context(patch.object(real_constructor, "encode", encode))
+        stack.enter_context(patch.object(real_constructor, "forward", forward))
         stack.enter_context(
             patch.object(embeddings.EmbeddingComputer, "compute_batch_semantic", compute)
         )

@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Changed
+- Filtering borrows the session's model lazily while retaining a fresh text
+  cache, original inference batches and independent cleanup for each pass.
 - CLI help and topic inspection defer neural imports; public API objects load on
   first access while session creation keeps its existing embedding/history work.
 - Topic indexing now shares source eligibility, persists physical provenance,
