@@ -296,6 +296,12 @@ def test_folder_exclusions_follow_directory_identity(
     counts = dict(vault.db.execute("SELECT path, counts_json FROM lexical_notes"))
     assert counts[idea] != "{}"
     assert counts[journal] == counts[template] == counts[secret] == "{}"
+    assert {path: state.status for path, state in ctx._topic_index().states().items()} == {
+        idea: "complete",
+        journal: "excluded",
+        template: "excluded",
+        secret: "excluded",
+    }
     assert vault.config.filtering.exclude_paths == ["Work/Private/"]
     boundary = SuggestionFilter(
         vault.db, Mock(), vault.config.filtering.to_filter_config(), vault_path=vault.vault_path

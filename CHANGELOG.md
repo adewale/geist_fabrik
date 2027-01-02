@@ -7,7 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Session journals are recognized by directory identity, including differently
+  capitalized folder names on macOS. Suggestions, temporal queries, lexical
+  analysis and topic indexing exclude these sessions while preserving distinct
+  user folders on case-sensitive filesystems. Lexical policy 8 rebuilds existing
+  baselines so previously indexed session text is no longer analyzed (#102).
+
+### Added
+- Automatic local YAKE topic extraction, derived tags and source evidence in SQLite.
+  Inspect with `geistfabrik topics`; query through VaultContext and Tracery.
+- Schema v16 migrates automatically and additively. Source notes and authored tags
+  remain unchanged; extraction/source errors explicitly block complete corpus queries.
+
+
 ### Changed
+- Topic indexing now shares source eligibility, persists physical provenance,
+  preserves discovery failures, and rejects hidden Markdown/HTML metadata.
+  Validation enforces the committed dependency lock and frozen quality gates.
 - Link-density analysis counts body words without computing unrelated voice
   metadata, retaining user inference overrides, and reads graph degrees directly
   from flat adjacency offsets. Note body projection imports its parser only on
