@@ -1,0 +1,1371 @@
+{
+  "reference": "/workspace/filter-reference",
+  "candidate": "/workspace/geist_fabrik",
+  "pairs": 3,
+  "notes": 32,
+  "summary": {
+    "cold-write": {
+      "reference": {
+        "filter_seconds": 2.3723869410005136,
+        "invoke_seconds": 4.904482932999599,
+        "peak_rss_kib": 1069432
+      },
+      "candidate": {
+        "filter_seconds": 2.3845032829995034,
+        "invoke_seconds": 4.833011534999969,
+        "peak_rss_kib": 1024216
+      }
+    },
+    "warm-preview": {
+      "reference": {
+        "filter_seconds": 2.327999740999985,
+        "invoke_seconds": 3.3644198780002625,
+        "peak_rss_kib": 1062824
+      },
+      "candidate": {
+        "filter_seconds": 2.6560574699997233,
+        "invoke_seconds": 3.6343043529996066,
+        "peak_rss_kib": 1017500
+      }
+    },
+    "cached-source": {
+      "reference": {
+        "filter_seconds": 0.23616437000055157,
+        "invoke_seconds": 0.347917502999735,
+        "peak_rss_kib": 848464
+      },
+      "candidate": {
+        "filter_seconds": 0.2096553049996146,
+        "invoke_seconds": 0.31214139200073987,
+        "peak_rss_kib": 848500
+      }
+    },
+    "edit-write": {
+      "reference": {
+        "filter_seconds": 2.8064292150002075,
+        "invoke_seconds": 3.7167950539997037,
+        "peak_rss_kib": 1077168
+      },
+      "candidate": {
+        "filter_seconds": 2.79552727600003,
+        "invoke_seconds": 3.7922130839997408,
+        "peak_rss_kib": 1033072
+      }
+    },
+    "history-preview": {
+      "reference": {
+        "filter_seconds": 3.2583011840006293,
+        "invoke_seconds": 4.269901119000679,
+        "peak_rss_kib": 1047868
+      },
+      "candidate": {
+        "filter_seconds": 3.009878924000077,
+        "invoke_seconds": 4.060995660000117,
+        "peak_rss_kib": 1017536
+      }
+    },
+    "unfiltered": {
+      "reference": {
+        "filter_seconds": 3.53599989466602e-06,
+        "invoke_seconds": 0.970847853000123,
+        "peak_rss_kib": 858980
+      },
+      "candidate": {
+        "filter_seconds": 3.076000211876817e-06,
+        "invoke_seconds": 0.8075390049998532,
+        "peak_rss_kib": 859040
+      }
+    }
+  },
+  "samples": [
+    {
+      "filter_seconds": 2.3723869410005136,
+      "invoke_seconds": 5.039422327000466,
+      "peak_rss_kib": 1069404,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.21745377699971868,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.052616662999753316,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "reference",
+      "case": "cold-write",
+      "state_sha256": "c2625f27e11d8d8a4505e18ec167556e538463b727d661c208f806db573706d5",
+      "database_file_sha256": "725c243dddda936ea5a03a3b833f98015950173c97ee41c53d91e8abb3e2cb02",
+      "outputs_sha256": "61bcf9588f54be1936fe803985bf9481474c1391a6db9dd1fda8141d7a40f750",
+      "encode_sha256": "0a42bdf355f5c085026dd483b6af71700eeebf78158b34aa0b3b985adb9d7d64",
+      "compute_sha256": "6074609679abab0d2f592bbe1df598f471f1cf14c0f18e4eb29f5a862b9c8ea7",
+      "tensor_sha256": "c393e4ddcbff6ec6329f7783cd89a5e0733432e95607edd02e644504ff2b07e2"
+    },
+    {
+      "filter_seconds": 2.3845032829995034,
+      "invoke_seconds": 4.833011534999969,
+      "peak_rss_kib": 1024216,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.15948382999977184,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "candidate",
+      "case": "cold-write",
+      "state_sha256": "c2625f27e11d8d8a4505e18ec167556e538463b727d661c208f806db573706d5",
+      "database_file_sha256": "725c243dddda936ea5a03a3b833f98015950173c97ee41c53d91e8abb3e2cb02",
+      "outputs_sha256": "61bcf9588f54be1936fe803985bf9481474c1391a6db9dd1fda8141d7a40f750",
+      "encode_sha256": "0a42bdf355f5c085026dd483b6af71700eeebf78158b34aa0b3b985adb9d7d64",
+      "compute_sha256": "6074609679abab0d2f592bbe1df598f471f1cf14c0f18e4eb29f5a862b9c8ea7",
+      "tensor_sha256": "c393e4ddcbff6ec6329f7783cd89a5e0733432e95607edd02e644504ff2b07e2"
+    },
+    {
+      "filter_seconds": 2.670486073000575,
+      "invoke_seconds": 3.699339448000501,
+      "peak_rss_kib": 1062192,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.17096386100001837,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.07128301099965029,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "reference",
+      "case": "warm-preview",
+      "state_sha256": "4d1d444fce6906e0aeeee55e09291f83424e2c1b50869b5aef0bb5a0ea936a4f",
+      "database_file_sha256": "87cf7141126b33e1ebffd4bd16ab3d095c876c841abf9c47573b69e5d19744f8",
+      "outputs_sha256": "30197478a052f234a1e19a32668e9e264d4e7925c141537ae392e588ef3dba6b",
+      "encode_sha256": "d33bde01d66dee84cb8321be553f4bc08a52c060969b29f4d5726ed014ba3650",
+      "compute_sha256": "a3cd91eb24f6e1a2b067c3c8b7bace547043a1ef550c816e106ac22f20eb9922",
+      "tensor_sha256": "6d964d47b7d785c4b25b8cb6142e890a969886c21e4cf749b20f36b1f39d91a0"
+    },
+    {
+      "filter_seconds": 2.6560574699997233,
+      "invoke_seconds": 3.6343043529996066,
+      "peak_rss_kib": 1016768,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.1800173649999124,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "candidate",
+      "case": "warm-preview",
+      "state_sha256": "4d1d444fce6906e0aeeee55e09291f83424e2c1b50869b5aef0bb5a0ea936a4f",
+      "database_file_sha256": "87cf7141126b33e1ebffd4bd16ab3d095c876c841abf9c47573b69e5d19744f8",
+      "outputs_sha256": "30197478a052f234a1e19a32668e9e264d4e7925c141537ae392e588ef3dba6b",
+      "encode_sha256": "d33bde01d66dee84cb8321be553f4bc08a52c060969b29f4d5726ed014ba3650",
+      "compute_sha256": "a3cd91eb24f6e1a2b067c3c8b7bace547043a1ef550c816e106ac22f20eb9922",
+      "tensor_sha256": "6d964d47b7d785c4b25b8cb6142e890a969886c21e4cf749b20f36b1f39d91a0"
+    },
+    {
+      "filter_seconds": 0.23616437000055157,
+      "invoke_seconds": 0.3470048079998378,
+      "peak_rss_kib": 849124,
+      "loads": [
+        {
+          "phase": "filter",
+          "seconds": 0.14463311300005444,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "reference",
+      "case": "cached-source",
+      "state_sha256": "07a9b0192a212615272ca3bfd7859d5a7406fb28af2b5dad4e9451640aff560a",
+      "database_file_sha256": "1bc62001e1ec30b63e2cf1e50147ff99a99e23578bcdd952b9033ab3777af879",
+      "outputs_sha256": "07f340b0f221340b69d77060d563f254c579cb131d0483249932d77465de3f0f",
+      "encode_sha256": "09a0776df392c398be630c3e81936024f5a50ed84d3970566c9af9db54a20a39",
+      "compute_sha256": "940b31bcff5eacf8eb251f7899427b2988c3e79861e2e0f7acbdd04281a1f0fd",
+      "tensor_sha256": "01a7250e054fa0e5804817d3ca58e9d702309098e722b383e5294bf4899ea83d"
+    },
+    {
+      "filter_seconds": 0.2096553049996146,
+      "invoke_seconds": 0.31214139200073987,
+      "peak_rss_kib": 848356,
+      "loads": [
+        {
+          "phase": "filter",
+          "seconds": 0.13940270399962174,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "candidate",
+      "case": "cached-source",
+      "state_sha256": "07a9b0192a212615272ca3bfd7859d5a7406fb28af2b5dad4e9451640aff560a",
+      "database_file_sha256": "1bc62001e1ec30b63e2cf1e50147ff99a99e23578bcdd952b9033ab3777af879",
+      "outputs_sha256": "07f340b0f221340b69d77060d563f254c579cb131d0483249932d77465de3f0f",
+      "encode_sha256": "09a0776df392c398be630c3e81936024f5a50ed84d3970566c9af9db54a20a39",
+      "compute_sha256": "940b31bcff5eacf8eb251f7899427b2988c3e79861e2e0f7acbdd04281a1f0fd",
+      "tensor_sha256": "01a7250e054fa0e5804817d3ca58e9d702309098e722b383e5294bf4899ea83d"
+    },
+    {
+      "filter_seconds": 2.8064292150002075,
+      "invoke_seconds": 3.7167950539997037,
+      "peak_rss_kib": 1060460,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.12846660400009569,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.06915633399967192,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "reference",
+      "case": "edit-write",
+      "state_sha256": "6358d1b2f35393cbc5f9e70c8bb515f0ad0dc2d21e7f3a5fddab82d5dacdd0ce",
+      "database_file_sha256": "97eb746162a76f0992bd22f5dec6f2079316b37deea3983e8101b0f300d0ac78",
+      "outputs_sha256": "e1198f733c3912eb54ed9d0d8fd270454bd52855ea28960d222614c12085b9fa",
+      "encode_sha256": "2f158f0dfd861b4f698d2fd94a99e3dbbbabf9013d01cb7f388628500e23a70f",
+      "compute_sha256": "5ec9c37c248c4df7742184bf81b18f4493c17cc22c312c94ac48f6699efa17b5",
+      "tensor_sha256": "02537901cfc510bcfcb820c6f5c13a832f01f6d37ff065264557333d36674fb1"
+    },
+    {
+      "filter_seconds": 2.79552727600003,
+      "invoke_seconds": 3.7922130839997408,
+      "peak_rss_kib": 1032984,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.15276515300047322,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "candidate",
+      "case": "edit-write",
+      "state_sha256": "6358d1b2f35393cbc5f9e70c8bb515f0ad0dc2d21e7f3a5fddab82d5dacdd0ce",
+      "database_file_sha256": "97eb746162a76f0992bd22f5dec6f2079316b37deea3983e8101b0f300d0ac78",
+      "outputs_sha256": "e1198f733c3912eb54ed9d0d8fd270454bd52855ea28960d222614c12085b9fa",
+      "encode_sha256": "2f158f0dfd861b4f698d2fd94a99e3dbbbabf9013d01cb7f388628500e23a70f",
+      "compute_sha256": "5ec9c37c248c4df7742184bf81b18f4493c17cc22c312c94ac48f6699efa17b5",
+      "tensor_sha256": "02537901cfc510bcfcb820c6f5c13a832f01f6d37ff065264557333d36674fb1"
+    },
+    {
+      "filter_seconds": 3.2583011840006293,
+      "invoke_seconds": 4.269901119000679,
+      "peak_rss_kib": 1047868,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.11163014700014173,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.07315025800016883,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "reference",
+      "case": "history-preview",
+      "state_sha256": "7ca289a08795f2a1ba3b47a6118092ef88dfd3437dabf7ba7081d601ac341fbc",
+      "database_file_sha256": "9a9065f0773f717ef1383a85bcf3ae4c8c71b216b61887ca6200097e3ddedd1b",
+      "outputs_sha256": "8522e3fd34d159f439dee085eb426557b9b80ba91af5d51d9858278c8f808790",
+      "encode_sha256": "33248677cc99847130fbd7aa35f2fe4bb9abee7eb868bbbf3503752ba4f2427b",
+      "compute_sha256": "2545845f7da87f267891ded4f2bc697731b61142f663281ea6cb6a7a43df237f",
+      "tensor_sha256": "fa4a10eb12cca0914e75ed4ebac66b535f3349b7745a0f1c37b23ec9956b356c"
+    },
+    {
+      "filter_seconds": 3.009878924000077,
+      "invoke_seconds": 4.060995660000117,
+      "peak_rss_kib": 1018100,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.24166994700044597,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "candidate",
+      "case": "history-preview",
+      "state_sha256": "7ca289a08795f2a1ba3b47a6118092ef88dfd3437dabf7ba7081d601ac341fbc",
+      "database_file_sha256": "9a9065f0773f717ef1383a85bcf3ae4c8c71b216b61887ca6200097e3ddedd1b",
+      "outputs_sha256": "8522e3fd34d159f439dee085eb426557b9b80ba91af5d51d9858278c8f808790",
+      "encode_sha256": "33248677cc99847130fbd7aa35f2fe4bb9abee7eb868bbbf3503752ba4f2427b",
+      "compute_sha256": "2545845f7da87f267891ded4f2bc697731b61142f663281ea6cb6a7a43df237f",
+      "tensor_sha256": "fa4a10eb12cca0914e75ed4ebac66b535f3349b7745a0f1c37b23ec9956b356c"
+    },
+    {
+      "filter_seconds": 3.1859999580774456e-06,
+      "invoke_seconds": 0.970847853000123,
+      "peak_rss_kib": 858980,
+      "loads": [
+        {
+          "phase": "geists",
+          "seconds": 0.21187111599920172,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "reference",
+      "case": "unfiltered",
+      "state_sha256": "2a4528232d863cb84ece51a0f377939df8627dd3d1430d38f8c043c40aa7ffd7",
+      "database_file_sha256": "017cd108655d0d8d7b1208623626ee39d0d95dc2bc60e0f0701e48a58fc9f1d1",
+      "outputs_sha256": "58f9ae030ec0299f89c1c469b014799cc9f5e7d13031e99ad7bdb1cd02b68d57",
+      "encode_sha256": "07f6d0d686653323ea7957bf4ea59af9287a1b5d29761e30e36ff9b0001f5d11",
+      "compute_sha256": "e7a4d3e6b82e5fa99c7c6b81073344871fc46cafe5e4763524ef38c5e4ba2117",
+      "tensor_sha256": "80627041430380868b6e602e29c71fae40775b3e2a70d894a0bc596583deea73"
+    },
+    {
+      "filter_seconds": 3.076000211876817e-06,
+      "invoke_seconds": 0.7158636489994024,
+      "peak_rss_kib": 858908,
+      "loads": [
+        {
+          "phase": "geists",
+          "seconds": 0.13317585599997983,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 1,
+      "arm": "candidate",
+      "case": "unfiltered",
+      "state_sha256": "2a4528232d863cb84ece51a0f377939df8627dd3d1430d38f8c043c40aa7ffd7",
+      "database_file_sha256": "017cd108655d0d8d7b1208623626ee39d0d95dc2bc60e0f0701e48a58fc9f1d1",
+      "outputs_sha256": "58f9ae030ec0299f89c1c469b014799cc9f5e7d13031e99ad7bdb1cd02b68d57",
+      "encode_sha256": "07f6d0d686653323ea7957bf4ea59af9287a1b5d29761e30e36ff9b0001f5d11",
+      "compute_sha256": "e7a4d3e6b82e5fa99c7c6b81073344871fc46cafe5e4763524ef38c5e4ba2117",
+      "tensor_sha256": "80627041430380868b6e602e29c71fae40775b3e2a70d894a0bc596583deea73"
+    },
+    {
+      "filter_seconds": 2.1851858590007396,
+      "invoke_seconds": 4.59963889699975,
+      "peak_rss_kib": 1023932,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.1624821460000021,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "candidate",
+      "case": "cold-write",
+      "state_sha256": "744801c1a44efd8fa35d2f12450313168423769bca2ee08a646a1b514b074d27",
+      "database_file_sha256": "3e3ab2ee23dcdd54057f9c50b30e4db5aab1f212b87e094fbb2e6fb5a65caf05",
+      "outputs_sha256": "61bcf9588f54be1936fe803985bf9481474c1391a6db9dd1fda8141d7a40f750",
+      "encode_sha256": "0a42bdf355f5c085026dd483b6af71700eeebf78158b34aa0b3b985adb9d7d64",
+      "compute_sha256": "6074609679abab0d2f592bbe1df598f471f1cf14c0f18e4eb29f5a862b9c8ea7",
+      "tensor_sha256": "c393e4ddcbff6ec6329f7783cd89a5e0733432e95607edd02e644504ff2b07e2"
+    },
+    {
+      "filter_seconds": 2.587028007000299,
+      "invoke_seconds": 4.75225663800029,
+      "peak_rss_kib": 1079424,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.13844800400056556,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.05674771600024542,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "reference",
+      "case": "cold-write",
+      "state_sha256": "744801c1a44efd8fa35d2f12450313168423769bca2ee08a646a1b514b074d27",
+      "database_file_sha256": "3e3ab2ee23dcdd54057f9c50b30e4db5aab1f212b87e094fbb2e6fb5a65caf05",
+      "outputs_sha256": "61bcf9588f54be1936fe803985bf9481474c1391a6db9dd1fda8141d7a40f750",
+      "encode_sha256": "0a42bdf355f5c085026dd483b6af71700eeebf78158b34aa0b3b985adb9d7d64",
+      "compute_sha256": "6074609679abab0d2f592bbe1df598f471f1cf14c0f18e4eb29f5a862b9c8ea7",
+      "tensor_sha256": "c393e4ddcbff6ec6329f7783cd89a5e0733432e95607edd02e644504ff2b07e2"
+    },
+    {
+      "filter_seconds": 2.3030890509999153,
+      "invoke_seconds": 3.0979719219994877,
+      "peak_rss_kib": 1017808,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.1446180609991643,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "candidate",
+      "case": "warm-preview",
+      "state_sha256": "627957f73cda4ea4951c2b859c6db08b6e20d81c7771a0812fd2888665a95a09",
+      "database_file_sha256": "7bbf89eb0d4af4921f3435daed673ecfe2e6904f79018b7ac58836597eec71a2",
+      "outputs_sha256": "30197478a052f234a1e19a32668e9e264d4e7925c141537ae392e588ef3dba6b",
+      "encode_sha256": "d33bde01d66dee84cb8321be553f4bc08a52c060969b29f4d5726ed014ba3650",
+      "compute_sha256": "a3cd91eb24f6e1a2b067c3c8b7bace547043a1ef550c816e106ac22f20eb9922",
+      "tensor_sha256": "6d964d47b7d785c4b25b8cb6142e890a969886c21e4cf749b20f36b1f39d91a0"
+    },
+    {
+      "filter_seconds": 2.327999740999985,
+      "invoke_seconds": 3.3644198780002625,
+      "peak_rss_kib": 1062872,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.13017539900010888,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.05564000000049418,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "reference",
+      "case": "warm-preview",
+      "state_sha256": "627957f73cda4ea4951c2b859c6db08b6e20d81c7771a0812fd2888665a95a09",
+      "database_file_sha256": "7bbf89eb0d4af4921f3435daed673ecfe2e6904f79018b7ac58836597eec71a2",
+      "outputs_sha256": "30197478a052f234a1e19a32668e9e264d4e7925c141537ae392e588ef3dba6b",
+      "encode_sha256": "d33bde01d66dee84cb8321be553f4bc08a52c060969b29f4d5726ed014ba3650",
+      "compute_sha256": "a3cd91eb24f6e1a2b067c3c8b7bace547043a1ef550c816e106ac22f20eb9922",
+      "tensor_sha256": "6d964d47b7d785c4b25b8cb6142e890a969886c21e4cf749b20f36b1f39d91a0"
+    },
+    {
+      "filter_seconds": 0.2694372989999465,
+      "invoke_seconds": 0.36568329999954585,
+      "peak_rss_kib": 849036,
+      "loads": [
+        {
+          "phase": "filter",
+          "seconds": 0.17280307300006825,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "candidate",
+      "case": "cached-source",
+      "state_sha256": "d75f464d2e469dd177db09ebc8f98e7e82bd8aa31dae235c0470a713f59bcc88",
+      "database_file_sha256": "64f9af3d76003eea2133303452249f72e18aaf3d07823de10d2f1c0ad72faab1",
+      "outputs_sha256": "07f340b0f221340b69d77060d563f254c579cb131d0483249932d77465de3f0f",
+      "encode_sha256": "09a0776df392c398be630c3e81936024f5a50ed84d3970566c9af9db54a20a39",
+      "compute_sha256": "940b31bcff5eacf8eb251f7899427b2988c3e79861e2e0f7acbdd04281a1f0fd",
+      "tensor_sha256": "01a7250e054fa0e5804817d3ca58e9d702309098e722b383e5294bf4899ea83d"
+    },
+    {
+      "filter_seconds": 0.23515003600005002,
+      "invoke_seconds": 0.347917502999735,
+      "peak_rss_kib": 848452,
+      "loads": [
+        {
+          "phase": "filter",
+          "seconds": 0.15140117699957045,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "reference",
+      "case": "cached-source",
+      "state_sha256": "d75f464d2e469dd177db09ebc8f98e7e82bd8aa31dae235c0470a713f59bcc88",
+      "database_file_sha256": "64f9af3d76003eea2133303452249f72e18aaf3d07823de10d2f1c0ad72faab1",
+      "outputs_sha256": "07f340b0f221340b69d77060d563f254c579cb131d0483249932d77465de3f0f",
+      "encode_sha256": "09a0776df392c398be630c3e81936024f5a50ed84d3970566c9af9db54a20a39",
+      "compute_sha256": "940b31bcff5eacf8eb251f7899427b2988c3e79861e2e0f7acbdd04281a1f0fd",
+      "tensor_sha256": "01a7250e054fa0e5804817d3ca58e9d702309098e722b383e5294bf4899ea83d"
+    },
+    {
+      "filter_seconds": 2.9315208490006626,
+      "invoke_seconds": 3.974926711999615,
+      "peak_rss_kib": 1033072,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.1277061609998782,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "candidate",
+      "case": "edit-write",
+      "state_sha256": "94da583cda6257050601021cc8e1088b724c7a08600da998471b151feb13fb4c",
+      "database_file_sha256": "0145b4615c45f00fd9cfc3de268a5bbc1d06cd22e6588998483c642437d13c4c",
+      "outputs_sha256": "e1198f733c3912eb54ed9d0d8fd270454bd52855ea28960d222614c12085b9fa",
+      "encode_sha256": "2f158f0dfd861b4f698d2fd94a99e3dbbbabf9013d01cb7f388628500e23a70f",
+      "compute_sha256": "5ec9c37c248c4df7742184bf81b18f4493c17cc22c312c94ac48f6699efa17b5",
+      "tensor_sha256": "02537901cfc510bcfcb820c6f5c13a832f01f6d37ff065264557333d36674fb1"
+    },
+    {
+      "filter_seconds": 2.626129399999627,
+      "invoke_seconds": 3.5749992800001564,
+      "peak_rss_kib": 1077168,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.13539611000032892,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.062027052999837906,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "reference",
+      "case": "edit-write",
+      "state_sha256": "94da583cda6257050601021cc8e1088b724c7a08600da998471b151feb13fb4c",
+      "database_file_sha256": "0145b4615c45f00fd9cfc3de268a5bbc1d06cd22e6588998483c642437d13c4c",
+      "outputs_sha256": "e1198f733c3912eb54ed9d0d8fd270454bd52855ea28960d222614c12085b9fa",
+      "encode_sha256": "2f158f0dfd861b4f698d2fd94a99e3dbbbabf9013d01cb7f388628500e23a70f",
+      "compute_sha256": "5ec9c37c248c4df7742184bf81b18f4493c17cc22c312c94ac48f6699efa17b5",
+      "tensor_sha256": "02537901cfc510bcfcb820c6f5c13a832f01f6d37ff065264557333d36674fb1"
+    },
+    {
+      "filter_seconds": 2.9840450609999607,
+      "invoke_seconds": 3.905287665999822,
+      "peak_rss_kib": 1017536,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.12263215900020441,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "candidate",
+      "case": "history-preview",
+      "state_sha256": "0eb11d708d8072671ae21d98331c8d4d135b42bf457224059d68abb77b6576d5",
+      "database_file_sha256": "13702299111caf1f1934c6de4ecf93233f2435c88abd758c4952adcb03f8e176",
+      "outputs_sha256": "8522e3fd34d159f439dee085eb426557b9b80ba91af5d51d9858278c8f808790",
+      "encode_sha256": "33248677cc99847130fbd7aa35f2fe4bb9abee7eb868bbbf3503752ba4f2427b",
+      "compute_sha256": "2545845f7da87f267891ded4f2bc697731b61142f663281ea6cb6a7a43df237f",
+      "tensor_sha256": "fa4a10eb12cca0914e75ed4ebac66b535f3349b7745a0f1c37b23ec9956b356c"
+    },
+    {
+      "filter_seconds": 3.5643059540007016,
+      "invoke_seconds": 4.496536142000878,
+      "peak_rss_kib": 1047340,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.1188915740003722,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.07196523500078911,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "reference",
+      "case": "history-preview",
+      "state_sha256": "0eb11d708d8072671ae21d98331c8d4d135b42bf457224059d68abb77b6576d5",
+      "database_file_sha256": "13702299111caf1f1934c6de4ecf93233f2435c88abd758c4952adcb03f8e176",
+      "outputs_sha256": "8522e3fd34d159f439dee085eb426557b9b80ba91af5d51d9858278c8f808790",
+      "encode_sha256": "33248677cc99847130fbd7aa35f2fe4bb9abee7eb868bbbf3503752ba4f2427b",
+      "compute_sha256": "2545845f7da87f267891ded4f2bc697731b61142f663281ea6cb6a7a43df237f",
+      "tensor_sha256": "fa4a10eb12cca0914e75ed4ebac66b535f3349b7745a0f1c37b23ec9956b356c"
+    },
+    {
+      "filter_seconds": 7.765000191284344e-06,
+      "invoke_seconds": 0.9723519140006829,
+      "peak_rss_kib": 859740,
+      "loads": [
+        {
+          "phase": "geists",
+          "seconds": 0.14645475700035604,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "candidate",
+      "case": "unfiltered",
+      "state_sha256": "7304681bce160664cf17ae118debf95280b0939ebe5edc184e06d85eb9e222a5",
+      "database_file_sha256": "6e79784abddba7e851a92a6539d9bda3178be8615aefd4f351487a6b73ad91c6",
+      "outputs_sha256": "58f9ae030ec0299f89c1c469b014799cc9f5e7d13031e99ad7bdb1cd02b68d57",
+      "encode_sha256": "07f6d0d686653323ea7957bf4ea59af9287a1b5d29761e30e36ff9b0001f5d11",
+      "compute_sha256": "e7a4d3e6b82e5fa99c7c6b81073344871fc46cafe5e4763524ef38c5e4ba2117",
+      "tensor_sha256": "80627041430380868b6e602e29c71fae40775b3e2a70d894a0bc596583deea73"
+    },
+    {
+      "filter_seconds": 4.21699951402843e-06,
+      "invoke_seconds": 1.0927088259995799,
+      "peak_rss_kib": 858772,
+      "loads": [
+        {
+          "phase": "geists",
+          "seconds": 0.2487673329997051,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 2,
+      "arm": "reference",
+      "case": "unfiltered",
+      "state_sha256": "7304681bce160664cf17ae118debf95280b0939ebe5edc184e06d85eb9e222a5",
+      "database_file_sha256": "6e79784abddba7e851a92a6539d9bda3178be8615aefd4f351487a6b73ad91c6",
+      "outputs_sha256": "58f9ae030ec0299f89c1c469b014799cc9f5e7d13031e99ad7bdb1cd02b68d57",
+      "encode_sha256": "07f6d0d686653323ea7957bf4ea59af9287a1b5d29761e30e36ff9b0001f5d11",
+      "compute_sha256": "e7a4d3e6b82e5fa99c7c6b81073344871fc46cafe5e4763524ef38c5e4ba2117",
+      "tensor_sha256": "80627041430380868b6e602e29c71fae40775b3e2a70d894a0bc596583deea73"
+    },
+    {
+      "filter_seconds": 2.347392544000286,
+      "invoke_seconds": 4.904482932999599,
+      "peak_rss_kib": 1069432,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.18462949700005993,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.051532786000279884,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "reference",
+      "case": "cold-write",
+      "state_sha256": "d01b098a10d16881c485027531a4a8a361a4f18a8b9b0641e622e8ebc19d1b19",
+      "database_file_sha256": "6024e87ad8924a78d6b7a99141a40a4249c42706dca5fbfc0eb826b759e034a6",
+      "outputs_sha256": "61bcf9588f54be1936fe803985bf9481474c1391a6db9dd1fda8141d7a40f750",
+      "encode_sha256": "0a42bdf355f5c085026dd483b6af71700eeebf78158b34aa0b3b985adb9d7d64",
+      "compute_sha256": "6074609679abab0d2f592bbe1df598f471f1cf14c0f18e4eb29f5a862b9c8ea7",
+      "tensor_sha256": "c393e4ddcbff6ec6329f7783cd89a5e0733432e95607edd02e644504ff2b07e2"
+    },
+    {
+      "filter_seconds": 2.5153325940000286,
+      "invoke_seconds": 4.842086640000161,
+      "peak_rss_kib": 1024300,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.11496627400083526,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "candidate",
+      "case": "cold-write",
+      "state_sha256": "d01b098a10d16881c485027531a4a8a361a4f18a8b9b0641e622e8ebc19d1b19",
+      "database_file_sha256": "6024e87ad8924a78d6b7a99141a40a4249c42706dca5fbfc0eb826b759e034a6",
+      "outputs_sha256": "61bcf9588f54be1936fe803985bf9481474c1391a6db9dd1fda8141d7a40f750",
+      "encode_sha256": "0a42bdf355f5c085026dd483b6af71700eeebf78158b34aa0b3b985adb9d7d64",
+      "compute_sha256": "6074609679abab0d2f592bbe1df598f471f1cf14c0f18e4eb29f5a862b9c8ea7",
+      "tensor_sha256": "c393e4ddcbff6ec6329f7783cd89a5e0733432e95607edd02e644504ff2b07e2"
+    },
+    {
+      "filter_seconds": 2.1347448970000187,
+      "invoke_seconds": 2.995982178000304,
+      "peak_rss_kib": 1062824,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.12814879100005783,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.06906909799999994,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "reference",
+      "case": "warm-preview",
+      "state_sha256": "1769877c0d0e70ccaa3f2ebccbd7e77bd236281408c399b4e067e42f22f48b55",
+      "database_file_sha256": "9cd5db05003cdb4feda9ca1a556d96387ed94c3c566379798f5ed1a53184d281",
+      "outputs_sha256": "30197478a052f234a1e19a32668e9e264d4e7925c141537ae392e588ef3dba6b",
+      "encode_sha256": "d33bde01d66dee84cb8321be553f4bc08a52c060969b29f4d5726ed014ba3650",
+      "compute_sha256": "a3cd91eb24f6e1a2b067c3c8b7bace547043a1ef550c816e106ac22f20eb9922",
+      "tensor_sha256": "6d964d47b7d785c4b25b8cb6142e890a969886c21e4cf749b20f36b1f39d91a0"
+    },
+    {
+      "filter_seconds": 2.835010424999382,
+      "invoke_seconds": 3.7307499560001816,
+      "peak_rss_kib": 1017500,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.1693406350004807,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "candidate",
+      "case": "warm-preview",
+      "state_sha256": "1769877c0d0e70ccaa3f2ebccbd7e77bd236281408c399b4e067e42f22f48b55",
+      "database_file_sha256": "9cd5db05003cdb4feda9ca1a556d96387ed94c3c566379798f5ed1a53184d281",
+      "outputs_sha256": "30197478a052f234a1e19a32668e9e264d4e7925c141537ae392e588ef3dba6b",
+      "encode_sha256": "d33bde01d66dee84cb8321be553f4bc08a52c060969b29f4d5726ed014ba3650",
+      "compute_sha256": "a3cd91eb24f6e1a2b067c3c8b7bace547043a1ef550c816e106ac22f20eb9922",
+      "tensor_sha256": "6d964d47b7d785c4b25b8cb6142e890a969886c21e4cf749b20f36b1f39d91a0"
+    },
+    {
+      "filter_seconds": 0.4024871749998056,
+      "invoke_seconds": 0.5156951409999238,
+      "peak_rss_kib": 848464,
+      "loads": [
+        {
+          "phase": "filter",
+          "seconds": 0.3052385279997907,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "reference",
+      "case": "cached-source",
+      "state_sha256": "8fdefc1847172fdacdef4aa52196ad29b0d35fb553904ef7691b29f4caccb8ad",
+      "database_file_sha256": "0352cb7265e2496b730f8d23184596754243396aaa8ecd8fe7291b1d654d8e45",
+      "outputs_sha256": "07f340b0f221340b69d77060d563f254c579cb131d0483249932d77465de3f0f",
+      "encode_sha256": "09a0776df392c398be630c3e81936024f5a50ed84d3970566c9af9db54a20a39",
+      "compute_sha256": "940b31bcff5eacf8eb251f7899427b2988c3e79861e2e0f7acbdd04281a1f0fd",
+      "tensor_sha256": "01a7250e054fa0e5804817d3ca58e9d702309098e722b383e5294bf4899ea83d"
+    },
+    {
+      "filter_seconds": 0.18992769999931625,
+      "invoke_seconds": 0.2822830059994885,
+      "peak_rss_kib": 848500,
+      "loads": [
+        {
+          "phase": "filter",
+          "seconds": 0.12093036799979018,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "candidate",
+      "case": "cached-source",
+      "state_sha256": "8fdefc1847172fdacdef4aa52196ad29b0d35fb553904ef7691b29f4caccb8ad",
+      "database_file_sha256": "0352cb7265e2496b730f8d23184596754243396aaa8ecd8fe7291b1d654d8e45",
+      "outputs_sha256": "07f340b0f221340b69d77060d563f254c579cb131d0483249932d77465de3f0f",
+      "encode_sha256": "09a0776df392c398be630c3e81936024f5a50ed84d3970566c9af9db54a20a39",
+      "compute_sha256": "940b31bcff5eacf8eb251f7899427b2988c3e79861e2e0f7acbdd04281a1f0fd",
+      "tensor_sha256": "01a7250e054fa0e5804817d3ca58e9d702309098e722b383e5294bf4899ea83d"
+    },
+    {
+      "filter_seconds": 3.092185169000004,
+      "invoke_seconds": 4.072912093999548,
+      "peak_rss_kib": 1077600,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.13668677100031346,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.13295832499989046,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "reference",
+      "case": "edit-write",
+      "state_sha256": "14ed9356bceaff7124aac815fac6ee63b601d09de6a3403f7bb4bb021dbf47a9",
+      "database_file_sha256": "1359001f680772f00e6598ef0115ed5fe9f92c91f9e6aa2d0b2cfbb13a23ccd2",
+      "outputs_sha256": "e1198f733c3912eb54ed9d0d8fd270454bd52855ea28960d222614c12085b9fa",
+      "encode_sha256": "2f158f0dfd861b4f698d2fd94a99e3dbbbabf9013d01cb7f388628500e23a70f",
+      "compute_sha256": "5ec9c37c248c4df7742184bf81b18f4493c17cc22c312c94ac48f6699efa17b5",
+      "tensor_sha256": "02537901cfc510bcfcb820c6f5c13a832f01f6d37ff065264557333d36674fb1"
+    },
+    {
+      "filter_seconds": 2.671051950999754,
+      "invoke_seconds": 3.6612599030004276,
+      "peak_rss_kib": 1033292,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.11116816599951562,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "candidate",
+      "case": "edit-write",
+      "state_sha256": "14ed9356bceaff7124aac815fac6ee63b601d09de6a3403f7bb4bb021dbf47a9",
+      "database_file_sha256": "1359001f680772f00e6598ef0115ed5fe9f92c91f9e6aa2d0b2cfbb13a23ccd2",
+      "outputs_sha256": "e1198f733c3912eb54ed9d0d8fd270454bd52855ea28960d222614c12085b9fa",
+      "encode_sha256": "2f158f0dfd861b4f698d2fd94a99e3dbbbabf9013d01cb7f388628500e23a70f",
+      "compute_sha256": "5ec9c37c248c4df7742184bf81b18f4493c17cc22c312c94ac48f6699efa17b5",
+      "tensor_sha256": "02537901cfc510bcfcb820c6f5c13a832f01f6d37ff065264557333d36674fb1"
+    },
+    {
+      "filter_seconds": 2.9473902740000995,
+      "invoke_seconds": 3.864159710000422,
+      "peak_rss_kib": 1063996,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.12178557799961709,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        },
+        {
+          "phase": "filter",
+          "seconds": 0.08445459799986565,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "reference",
+      "case": "history-preview",
+      "state_sha256": "0248e24d3e258c5a49b8fa1295706603b0db85a574600302cb481a169f292bf3",
+      "database_file_sha256": "78a161a7aad8db88cd4261f158799d39e976173bc2326f8f874d538ef8339ec4",
+      "outputs_sha256": "8522e3fd34d159f439dee085eb426557b9b80ba91af5d51d9858278c8f808790",
+      "encode_sha256": "33248677cc99847130fbd7aa35f2fe4bb9abee7eb868bbbf3503752ba4f2427b",
+      "compute_sha256": "2545845f7da87f267891ded4f2bc697731b61142f663281ea6cb6a7a43df237f",
+      "tensor_sha256": "fa4a10eb12cca0914e75ed4ebac66b535f3349b7745a0f1c37b23ec9956b356c"
+    },
+    {
+      "filter_seconds": 3.508176397999705,
+      "invoke_seconds": 4.534130052000364,
+      "peak_rss_kib": 1017236,
+      "loads": [
+        {
+          "phase": "session",
+          "seconds": 0.13458386900038022,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "candidate",
+      "case": "history-preview",
+      "state_sha256": "0248e24d3e258c5a49b8fa1295706603b0db85a574600302cb481a169f292bf3",
+      "database_file_sha256": "78a161a7aad8db88cd4261f158799d39e976173bc2326f8f874d538ef8339ec4",
+      "outputs_sha256": "8522e3fd34d159f439dee085eb426557b9b80ba91af5d51d9858278c8f808790",
+      "encode_sha256": "33248677cc99847130fbd7aa35f2fe4bb9abee7eb868bbbf3503752ba4f2427b",
+      "compute_sha256": "2545845f7da87f267891ded4f2bc697731b61142f663281ea6cb6a7a43df237f",
+      "tensor_sha256": "fa4a10eb12cca0914e75ed4ebac66b535f3349b7745a0f1c37b23ec9956b356c"
+    },
+    {
+      "filter_seconds": 3.53599989466602e-06,
+      "invoke_seconds": 0.8108486829996764,
+      "peak_rss_kib": 859476,
+      "loads": [
+        {
+          "phase": "geists",
+          "seconds": 0.15414521599996078,
+          "path": "/workspace/filter-reference/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "reference",
+      "case": "unfiltered",
+      "state_sha256": "e78714a624ea437bb444e1ad1ee8e230adea3be7920f00e58030e63376864b1f",
+      "database_file_sha256": "cc106a23d1035c3ea43c1675b1129e149aa1a7e249cb70952d76128610501f0f",
+      "outputs_sha256": "58f9ae030ec0299f89c1c469b014799cc9f5e7d13031e99ad7bdb1cd02b68d57",
+      "encode_sha256": "07f6d0d686653323ea7957bf4ea59af9287a1b5d29761e30e36ff9b0001f5d11",
+      "compute_sha256": "e7a4d3e6b82e5fa99c7c6b81073344871fc46cafe5e4763524ef38c5e4ba2117",
+      "tensor_sha256": "80627041430380868b6e602e29c71fae40775b3e2a70d894a0bc596583deea73"
+    },
+    {
+      "filter_seconds": 2.9149996407795697e-06,
+      "invoke_seconds": 0.8075390049998532,
+      "peak_rss_kib": 859040,
+      "loads": [
+        {
+          "phase": "geists",
+          "seconds": 0.1444293229997129,
+          "path": "/workspace/geist_fabrik/models/all-MiniLM-L6-v2",
+          "device": "cpu"
+        }
+      ],
+      "exit_code": 0,
+      "pair": 3,
+      "arm": "candidate",
+      "case": "unfiltered",
+      "state_sha256": "e78714a624ea437bb444e1ad1ee8e230adea3be7920f00e58030e63376864b1f",
+      "database_file_sha256": "cc106a23d1035c3ea43c1675b1129e149aa1a7e249cb70952d76128610501f0f",
+      "outputs_sha256": "58f9ae030ec0299f89c1c469b014799cc9f5e7d13031e99ad7bdb1cd02b68d57",
+      "encode_sha256": "07f6d0d686653323ea7957bf4ea59af9287a1b5d29761e30e36ff9b0001f5d11",
+      "compute_sha256": "e7a4d3e6b82e5fa99c7c6b81073344871fc46cafe5e4763524ef38c5e4ba2117",
+      "tensor_sha256": "80627041430380868b6e602e29c71fae40775b3e2a70d894a0bc596583deea73"
+    }
+  ],
+  "comparator_controls": [
+    "selected",
+    "database",
+    "compute_calls",
+    "tensor_batches"
+  ],
+  "runner_sha256": "ff0dd8a60f8e43a42824c2f7e3f7c658d64197e679a5d7bc35995781b6d012c6",
+  "environment": {
+    "completed_at_utc": "2027-01-02T11:58:50.984582+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "cpu_info": "AMD EPYC 7763 64-Core Processor",
+    "cpu_quota": "400000 100000",
+    "installed_packages": {
+      "regex": "2025.11.3",
+      "twine": "7.0.0",
+      "jeepney": "0.9.0",
+      "identify": "2.6.15",
+      "Jinja2": "3.1.6",
+      "scipy": "1.16.3",
+      "huggingface-hub": "0.36.0",
+      "keyring": "25.7.0",
+      "types-PyYAML": "6.0.12.20250915",
+      "typing_extensions": "4.15.0",
+      "stevedore": "5.8.0",
+      "nvidia-nccl-cu12": "2.27.5",
+      "nvidia-cudnn-cu12": "9.10.2.21",
+      "nvidia-cufile-cu12": "1.13.1.3",
+      "rich": "15.0.0",
+      "pathspec": "0.12.1",
+      "textblob": "0.19.0",
+      "platformdirs": "4.5.0",
+      "nvidia-nvtx-cu12": "12.8.90",
+      "nvidia-nvjitlink-cu12": "12.8.93",
+      "mpmath": "1.3.0",
+      "nvidia-cublas-cu12": "12.8.4.1",
+      "scikit-learn": "1.7.2",
+      "jaraco.context": "6.1.2",
+      "mypy": "1.18.2",
+      "nvidia-cusolver-cu12": "11.7.3.90",
+      "rfc3986": "2.0.0",
+      "mypy_extensions": "1.1.0",
+      "nh3": "0.3.6",
+      "ruff": "0.16.0",
+      "threadpoolctl": "3.6.0",
+      "iniconfig": "2.3.0",
+      "distlib": "0.4.0",
+      "bandit": "1.9.4",
+      "certifi": "2025.10.5",
+      "geistfabrik": "0.11.0",
+      "sympy": "1.14.0",
+      "click": "8.5.0",
+      "tokenizers": "0.22.1",
+      "coverage": "7.11.3",
+      "fsspec": "2025.10.0",
+      "sentence-transformers": "5.1.2",
+      "markdown-it-py": "4.2.0",
+      "packaging": "26.3",
+      "pillow": "12.0.0",
+      "pluggy": "1.6.0",
+      "pytest": "9.0.0",
+      "nvidia-cuda-runtime-cu12": "12.8.90",
+      "triton": "3.5.0",
+      "transformers": "4.57.1",
+      "jellyfish": "1.3.0",
+      "requests": "2.32.5",
+      "nodeenv": "1.9.1",
+      "networkx": "3.5",
+      "tqdm": "4.67.1",
+      "jaraco.classes": "3.4.0",
+      "torch": "2.9.0",
+      "tabulate": "0.10.0",
+      "numpy": "2.3.4",
+      "nvidia-cusparse-cu12": "12.5.8.93",
+      "more-itertools": "11.1.0",
+      "pre_commit": "4.4.0",
+      "urllib3": "2.5.0",
+      "nvidia-cufft-cu12": "11.3.3.83",
+      "ty": "0.0.69",
+      "nvidia-cuda-cupti-cu12": "12.8.90",
+      "PyYAML": "6.0.3",
+      "id": "1.6.1",
+      "docutils": "0.23",
+      "hypothesis": "6.151.9",
+      "pytest-cov": "7.0.0",
+      "sortedcontainers": "2.4.0",
+      "nltk": "3.10.4",
+      "cfgv": "3.4.0",
+      "MarkupSafe": "3.0.3",
+      "hf-xet": "1.2.0",
+      "pycparser": "3.0",
+      "pytest-timeout": "2.4.0",
+      "segtok": "1.5.11",
+      "setuptools": "80.9.0",
+      "safetensors": "0.6.2",
+      "defusedxml": "0.7.1",
+      "joblib": "1.5.2",
+      "sqlite-vec": "0.1.6",
+      "jaraco.functools": "4.6.0",
+      "virtualenv": "20.35.4",
+      "nvidia-curand-cu12": "10.3.9.90",
+      "nvidia-nvshmem-cu12": "3.3.20",
+      "mdurl": "0.1.2",
+      "cffi": "2.1.1",
+      "SecretStorage": "3.5.0",
+      "filelock": "3.20.0",
+      "Pygments": "2.19.2",
+      "yake": "0.7.3",
+      "nvidia-cusparselt-cu12": "0.7.1",
+      "charset-normalizer": "3.4.4",
+      "nvidia-cuda-nvrtc-cu12": "12.8.93",
+      "readme_renderer": "45.0",
+      "cryptography": "50.0.0",
+      "requests-toolbelt": "1.0.0",
+      "idna": "3.11"
+    },
+    "clock": "case day at noon UTC; all four persistent wall-clock consumers patched",
+    "filesystem": "immutable shared source and journal hard links; no stat fields omitted",
+    "threads": 1,
+    "device": "CPU",
+    "os_page_cache": "not cleared"
+  },
+  "sources": {
+    "reference": {
+      "revision": "2de0ac95610417ad3229551c12e6302662d90ffd",
+      "files": {
+        "src/geistfabrik/__init__.py": "cf52b34536a06a1fc1412d9077d081aebd5c7a5445102d3fb991d27ab4816454",
+        "src/geistfabrik/bounded_yaml.py": "4ea56605e734a5c24051e166d5285096397f40fb1ed90728cd9d428aba39d82f",
+        "src/geistfabrik/cli.py": "e376a239564acefc20aebeb92add4bc1efad90e4a727d5a606e6317e621a190d",
+        "src/geistfabrik/cluster_labeling.py": "23afd8281670e4203a10bd592037b435b5672a5dff4823fe37756b97ad8c3f6b",
+        "src/geistfabrik/clustering_analysis.py": "5e1ea454eca8dd9a98ab9c07803056d74996d4273f5550227d3dec54475c2944",
+        "src/geistfabrik/commands/__init__.py": "f78b36fd2b26da58bcf8004bda6a8603b0ef2a0bad53aa68f46a6c13dace92bf",
+        "src/geistfabrik/commands/base.py": "fc4381fb463b51ddbf0e00534a84f2e6ad4ffd7c220d0b78784056ee7459ac21",
+        "src/geistfabrik/commands/batch_runner.py": "42282920c743c428a12c05048da6c1cba0d0b2520a12da213fe0d24256cd44cf",
+        "src/geistfabrik/commands/initialize.py": "4da554c76a4a30657079bab79e146e0e184181c676205391f94b1ac0a66deb59",
+        "src/geistfabrik/commands/invoke.py": "cacf34ceee000127997a50f0cac5d56887dfa92ceb1025a46d96ca5baa5cf219",
+        "src/geistfabrik/commands/runner.py": "ef067425d250c72c665aaa0c5b5de687c1b2d4bdf70a83f25729c398b2a62fbc",
+        "src/geistfabrik/commands/stats.py": "b110f0d6c78cf326a0627591d4c7272d23f5306b9db4043b9a1c286e7d3dcffb",
+        "src/geistfabrik/commands/topics.py": "aa86b7436318470a002d8b3040fd46fc7496fea627b93cae2eddf1d49f3d0d86",
+        "src/geistfabrik/commands/validate.py": "d8cb43fc88b082e0657a07eaecc6e1ab557bc7616e446b20489ee0c03da6aef2",
+        "src/geistfabrik/config.py": "199f9f6c6ad73c15e419c5b5d89c52a296f95f88e058e3a97e91a91dfb2fb315",
+        "src/geistfabrik/config_loader.py": "d2da927a8a764973fdcd1226101ba357f9d1d5346b1980186cd71de757f500e7",
+        "src/geistfabrik/content_extraction.py": "65a553ae7bc5897bb21e560f3f8a921288dedbc52c15a214def76926dee1cdae",
+        "src/geistfabrik/date_collection.py": "5fcb35fcabecb6c1b32109e53ea724193d800238391a6877602a8b6060cbaf40",
+        "src/geistfabrik/default_geists/__init__.py": "09e9698ab517785e4f13264d51c979f6937f4ee397400a01e7fc106636f096e3",
+        "src/geistfabrik/default_geists/code/__init__.py": "c7fb33ba8474cdd7b0b9e017a7e072d64611b76b5ee798d0a49926af5679f4f7",
+        "src/geistfabrik/default_geists/code/assumption_challenger.py": "06694b4e158e0a9cd16758e558eaf2661eb27d78b167e80937d6dfdb3fdb5193",
+        "src/geistfabrik/default_geists/code/attention_shift.py": "48a0809ffd7dd1f247351503814a7368312dee5329b5bddb4adfae0eabd42aa7",
+        "src/geistfabrik/default_geists/code/bridge_builder.py": "9a3760e2d9d2583165f2a057c17184ed435bfebc2d83919ebbd715f73d8648d2",
+        "src/geistfabrik/default_geists/code/bridge_hunter.py": "699362529ca8e9c78b8097741442dc37bb2a868fef6088725c4d7095510efcea",
+        "src/geistfabrik/default_geists/code/claim_harvester.py": "9132f7a5107ed4db2afa37f884b45b648c8fdbab9cbd02d5809d499a117effb9",
+        "src/geistfabrik/default_geists/code/cluster_mirror.py": "fc5acbd2bc9fe2c53e95789879283598fba161708fdb5681243eb02ef5aa474f",
+        "src/geistfabrik/default_geists/code/concept_cluster.py": "6735e0c106a1b8fdd9b36364de7a9c55cafbb781ff3b65a31538e7d035e23190",
+        "src/geistfabrik/default_geists/code/concept_drift.py": "832e120f55b1465c138ad6405eb4288b80febc574d7943131aa5e9e6cb9fdb41",
+        "src/geistfabrik/default_geists/code/convergent_evolution.py": "7718f4da93db501f88c1ca520991a242e6a88cb94698e4a87b3d3c6b4479f6ca",
+        "src/geistfabrik/default_geists/code/creation_burst.py": "bed4fb01fb3d98c1d23428f468ceb339aac644482ff44193104ab2bcab51446f",
+        "src/geistfabrik/default_geists/code/creative_collision.py": "b2c40d9438b0711a1b519276631cd3a6d53d7aaabeea16bcd4531f3a79c26cce",
+        "src/geistfabrik/default_geists/code/cyclical_thinking.py": "92cafd8b74a705a73c9084e60e9d71e80f74be72983340c2cde6143870ef0e41",
+        "src/geistfabrik/default_geists/code/definition_harvester.py": "cfd1f175aa27b7f6f46cf2d557478ae3633d48e6fc46918168982ad1a4a683b1",
+        "src/geistfabrik/default_geists/code/density_inversion.py": "d1dd0b4e3be700dc938a82a348bca38ef748a394e9050ae7a326930bcceaca9c",
+        "src/geistfabrik/default_geists/code/divergent_evolution.py": "c66f51a308a8be558f074d0123ee24823efcda561dc786772f93ea8c82f9024e",
+        "src/geistfabrik/default_geists/code/hidden_hub.py": "d4b455a18f01ba78f3609c3937d61d58eadd89b8a12be4703ced45001929bd4a",
+        "src/geistfabrik/default_geists/code/hypothesis_harvester.py": "b7dcd4e07601a0b22e630de336452bd908a417c94b2ea4ee945db312ff25bd12",
+        "src/geistfabrik/default_geists/code/link_density_analyser.py": "1b0e21746e96ceec1607fe77e9e742a410bb04906e7044d9b2a562113a5cf399",
+        "src/geistfabrik/default_geists/code/metadata_driven_discovery.py": "2e61093bfc28a2e9ee0aff40f7392004a288416348d5adb60da68a83f584f9c7",
+        "src/geistfabrik/default_geists/code/method_scrambler.py": "a44a21ebb73ad84176cd234d8522ad482769687a01d82206da5d0f7390cbd0fb",
+        "src/geistfabrik/default_geists/code/orphan_connector.py": "8df7a5acca2dda741624ecf52a27318026d357dbfee2c332e3cadaec9319e9bd",
+        "src/geistfabrik/default_geists/code/pattern_finder.py": "7cda687785dd7e0481a56db9d8fa4c846e66f054b8d3e8951023c26e96c5b4c3",
+        "src/geistfabrik/default_geists/code/question_generator.py": "08ff6701201c605b2af2b6adc03efa5fc75b82ccc81b2dc2d566e1efe134a410",
+        "src/geistfabrik/default_geists/code/question_harvester.py": "00d3ab93bdc3a7073ac95c6d721b10eed815fb967d105ba526afb2b52543fc98",
+        "src/geistfabrik/default_geists/code/quote_harvester.py": "e28f1180cda42ea5e653b549b889da58dcf491e2d39b0d1eed6c5eac970ec563",
+        "src/geistfabrik/default_geists/code/recent_focus.py": "ec7a65bbe7e2fdfd3be8b2e2c84425601db619bb77174766992e71e5ba7a0af1",
+        "src/geistfabrik/default_geists/code/scale_shifter.py": "7e66f56410696bc22cccf0c5272c148d06b8cd6b87bc06b28763211c91dd27c8",
+        "src/geistfabrik/default_geists/code/seasonal_patterns.py": "f72d2537566c49daf7f9df7a9aa0bda5fa250eb7ac32c4fc29293c3031d26702",
+        "src/geistfabrik/default_geists/code/self_and_other.py": "e0e7893b564e4e959e0821cfab7814e51acfd453f66403f43e643b1f253b6310",
+        "src/geistfabrik/default_geists/code/sentence_variance.py": "bedaac4fca6bc074194ac603de34827229685fe9331f4f9a9f1c7dd9f544e1d0",
+        "src/geistfabrik/default_geists/code/structure_diversity_checker.py": "84dab45ea2b5b1a94882eab26b934611bfbea4773043afe2c2e2a7249a5155a7",
+        "src/geistfabrik/default_geists/code/stub_expander.py": "e9f71ca36717b588cc2ef5aa7d63270bb83bb7b752f518f0f6cf0abd8b8dd3bb",
+        "src/geistfabrik/default_geists/code/surprisal.py": "f8202fa10d3d29b7f69c762ed754104ea73b35b0f7f7dabbc796c09931383dc5",
+        "src/geistfabrik/default_geists/code/task_archaeology.py": "0c0ad622d36b86a6893c4b334fed07ee3dfac403337c7f75c5e4080ec18c9e0d",
+        "src/geistfabrik/default_geists/code/temporal_clustering.py": "b298eaefc8b003c7d32219c85b7f27e1c368982e994fc99a5f002c7f98d82172",
+        "src/geistfabrik/default_geists/code/temporal_drift.py": "900ef15c952d2ee58b4a0b9ea0a08fc649531d4c74ce53089a482c4691a7b221",
+        "src/geistfabrik/default_geists/code/this_time_last_year.py": "ecd587cb468fc05034d3fbd111d11ba4f856ab9858406c7ab4f9e29b5d659144",
+        "src/geistfabrik/default_geists/code/todo_harvester.py": "034d16d0258c82654b4996e0f4b762e20e310379876d91853655a72203b2b940",
+        "src/geistfabrik/default_geists/code/uncertainty_mapper.py": "dd5efce96f603446c9821ac1a55612db5d3ecdc7e1e01cf6b753ffd916c32683",
+        "src/geistfabrik/default_geists/code/vocabulary_expansion.py": "46477fc933a061c1dcf0a2f47f68455d7be24fa8b3c0354d41c8b8cf64a6de85",
+        "src/geistfabrik/default_geists/code/voice_absence.py": "5db82b6f1280098b8388f09375989fae21343044b2713ecf0dd5991a54b6f515",
+        "src/geistfabrik/default_geists/code/word_burst.py": "9b136d204124f39961cb23840b04a1a88aecbfcf8165bff8e55ec5e6cd801154",
+        "src/geistfabrik/default_geists/tracery/__init__.py": "59e6d36d9c296f2ad8e2eca95f5757acabe5afe766d984446bc43142ff4d48a1",
+        "src/geistfabrik/document_rate.py": "68e90198cbebfea489ceab87338135f70dbb9f35938807e7f6aecb9a97619ee4",
+        "src/geistfabrik/embedding_metrics.py": "49db397f826ba056b092591366873e07b97afed7cfdbe8da795fc6c88ff91d3c",
+        "src/geistfabrik/embeddings.py": "2d4df19c6ac5d23c7f424fc2ba7c13203db3b20a549be0686c9da8b0c912d8ff",
+        "src/geistfabrik/evidence_identity.py": "ab3499253639c8563bad3eebccafe0bcd603a068aede1abf6edab30160dd7b75",
+        "src/geistfabrik/execution_timeout.py": "8732e57865a5e2f8a11f9e14c99e8f75796ae716082692377b5fc6b71b381436",
+        "src/geistfabrik/filtering.py": "9e82b79246188c5814550be8537c39c8930367ff63d5d133c6e571fb107b61ef",
+        "src/geistfabrik/function_registry.py": "076f67858f296465aba4e121702590cffb7d37a5e030935ed7bb668987efce7c",
+        "src/geistfabrik/geist_executor.py": "05a8ec775111a2a93350c89d89cc9691c26dc98d6d446ecbdf8fbd7d21bb2fd6",
+        "src/geistfabrik/geist_status.py": "63a97b3a687a0c85cfc4c2a1e2e65a44943e16a5db9adba810b6fc5f8689c2c1",
+        "src/geistfabrik/graph_analysis.py": "8e97c9fd231d30fa4cda83661d8132ce4583af587f084e725e8bef926c454550",
+        "src/geistfabrik/journal_writer.py": "956b8e1fd2599989cd7303e4016b75c2278842dbc5432ae1f9fbd18420c49ffc",
+        "src/geistfabrik/lexical_candidacy.py": "e82075d3cafe59302692f15d4fd4ba88ee7fb4f82b3ac98b331f0ca447e7e7b1",
+        "src/geistfabrik/lexical_html.py": "af512970cc058b6b5b7200db2fa716afeea1672459b296d1de4f7f1d7193f59d",
+        "src/geistfabrik/lexical_index.py": "1974edf2d53a4408b675856201f8bfb92bfacf3ac28679e1cc26bd492eac3ec7",
+        "src/geistfabrik/lexical_presence.py": "957972b25336e91dd1e7a27cece4509d759e1a22ce8ce652c8c8387af879317e",
+        "src/geistfabrik/markdown_parser.py": "c1f1dd928584724b260a516622fcefd1c01b9aa1c815f259ed06f8ee4e97eae8",
+        "src/geistfabrik/metadata_system.py": "b08192743aad7e2d1adf3b5897fa113958fa8c80e9a08234d881ffa2f1dd5946",
+        "src/geistfabrik/model_data/__init__.py": "54c5fc6bfa094b88027a15d5f00251eea069723eb351c2fdc20a78f616c6e74c",
+        "src/geistfabrik/models.py": "da4cdbe64b9bdd4c7c6e6bb9b0d1be68b6fd0481acc634cdf7e867cac534e6ab",
+        "src/geistfabrik/path_safety.py": "dfca5b7a5382c178614ec6a2a205b16479a4d8fb71f31c4faf998273d05b31c6",
+        "src/geistfabrik/schema.py": "4bd670ef22bbbbdf0cbdcd53dcf9850f6c976b32aa7d50caaa0095ca720ecb37",
+        "src/geistfabrik/semantic_vectors.py": "7b54cfb25770b60bcdf8a9697de0ac731f53642daf43eef677376587a6a05589",
+        "src/geistfabrik/session_time.py": "de15e2f1dcbe4e82824da48d7c938d0be39cae153e28958f90bfb9a18b53839b",
+        "src/geistfabrik/similarity_analysis.py": "ecdb9c8f90dff2abaa8f5d88fd8d8a45c1b48d5ec6dea762938fa6a8ae8f9985",
+        "src/geistfabrik/source_eligibility.py": "4cc71065f051f285ebcdc75e62916157bfffabc3ab63920c8ca4fc97ffe224ca",
+        "src/geistfabrik/sqlite_transaction.py": "eb6c5e76be05fbd578f4dfcbe2108d769ca11660c4dd171b2de64271067376fd",
+        "src/geistfabrik/stats.py": "95d20f3123d1315ae4ecfab30480b45048a55e610b083e9d50da1aff095db4a0",
+        "src/geistfabrik/stats_formatter.py": "fe10667a6c9982c6438a0ea29f2c9ca41a7339b5212199ed537cd410c3a51254",
+        "src/geistfabrik/suggestion_limits.py": "ef5e75d01126750335b379f630419fd9ec4fcd62416b26697790268795bfc498",
+        "src/geistfabrik/temporal_analysis.py": "6578a5e01f58c6d940cd0c4dcfa93b28f1761823986a5d1d9bcbad3a2837952c",
+        "src/geistfabrik/text_embeddings.py": "ddb94956f96f8daa4d039e607b165f6ca66fb27e71bcf686d736ef75a3060653",
+        "src/geistfabrik/topic_grammar.py": "30b37b2613f4674e02023cbbdbf2f6f7d02bfab6745a5f3555852fd6b986da50",
+        "src/geistfabrik/topic_selection.py": "e1decef620a5dcee8ce959c5ca94d94883974dd92947ae63942aa75e9c3659ad",
+        "src/geistfabrik/topic_text.py": "e968e42c772eb20f239f773986824c4bb76d8a677bc339a9ffec0918966210d0",
+        "src/geistfabrik/topics.py": "812f5774fc8768aadbd2d7f37f7838d539ed5d6e1e437965fcef19870a87e24f",
+        "src/geistfabrik/tracery.py": "030450918b0c714647fc08bcb83793ab76e10544c0d76f85dcfe50065907e155",
+        "src/geistfabrik/validator.py": "53f8c5393eb25f389c53323eb2d36c25e7f6c2452d8c0a44d468755c86291e1d",
+        "src/geistfabrik/vault.py": "5a3e45c24efc76e55e3a36d9c72e2b95e9cae39f639f77ee9766e0302207f473",
+        "src/geistfabrik/vault_context.py": "69efa49f0553f31f78bab6ce7d0b14409498f44cd46777b2c7f6062a8d210e94",
+        "src/geistfabrik/vector_math.py": "e9e5fb5622f5336bf42dcaf4e92d50d0eaa99f80a4eeec972c55a3e6914f10b9",
+        "src/geistfabrik/vector_search.py": "dd515e2cb012848347da7b8c15e0321f7c458de82f4318d819e7da0ad593e397",
+        "src/geistfabrik/voice_analysis.py": "2ed635646ea02948dad2ec17c3edd287bd87745e500c6548d37c86b6f12fff0b",
+        "src/geistfabrik/word_burst.py": "4c631a13cdf8d8c8e7b90e255020d087ebc0807a75c19f4371a3a0ea1b7248f5",
+        "src/geistfabrik/word_burst_analysis.py": "6fa9cbc7ac48c12d4a657202fda06cb767e4377aef6862edafa880bf640b582f",
+        "src/geistfabrik/word_burst_sparse.py": "9518dd1e43bdeae8148bd63f6dd6933d7ded3441c9ba9d2242c34156cecf4d82"
+      },
+      "lock_sha256": "72159a0d36bf418b74b905732f04e8412f9c888c7de8147f9e47e4000107da12",
+      "model_files": {
+        "models/all-MiniLM-L6-v2/1_Pooling/config.json": "c81049107e2654fc73dca52288212b6a4def66b5e819e47c2da10c96f1db002d",
+        "models/all-MiniLM-L6-v2/LICENSE.apache-2.0": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "models/all-MiniLM-L6-v2/NOTICE": "22abb11ef648954cba26a916fcf661de4dd3078cd8fbd7d6ac97137ab8ac7f9f",
+        "models/all-MiniLM-L6-v2/README.md": "a1ccde82a144fd20cf7f6461fdeadb58d7500a7e76e9d5d5e560cace49cd8cfc",
+        "models/all-MiniLM-L6-v2/config.json": "690af9cc80966511549996e93b5d1ee6811011f53208da7c697310ef92795b43",
+        "models/all-MiniLM-L6-v2/config_sentence_transformers.json": "2115e947ea5c776a0e37712e678cbf7660ac3d6efcf4e4df205aeb4fcb3bc406",
+        "models/all-MiniLM-L6-v2/model.safetensors": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+        "models/all-MiniLM-L6-v2/modules.json": "21ddb3037a55ebf4549eb5c1dc44c3f28f10b56ec7f1335c92fd90e5b30d88ac",
+        "models/all-MiniLM-L6-v2/sentence_bert_config.json": "be4506c789b81981e0fcaebaa7749e8dd9cc2daa0fc8f54caba6d5f2e225822e",
+        "models/all-MiniLM-L6-v2/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "models/all-MiniLM-L6-v2/tokenizer.json": "4084ce5afffa730ba5697e3e81ec5707e14b13ad1bace0cc43bb0bdb411cfdcf",
+        "models/all-MiniLM-L6-v2/tokenizer_config.json": "c128cee663cc23ce44cf253471d2a538d1623c7c3ead5e465b13519a017ca1f0",
+        "models/all-MiniLM-L6-v2/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "candidate": {
+      "revision": "ea538d84e44e3d465dc3f0960e5a79b18848baaa",
+      "files": {
+        "src/geistfabrik/__init__.py": "cf52b34536a06a1fc1412d9077d081aebd5c7a5445102d3fb991d27ab4816454",
+        "src/geistfabrik/bounded_yaml.py": "4ea56605e734a5c24051e166d5285096397f40fb1ed90728cd9d428aba39d82f",
+        "src/geistfabrik/cli.py": "e376a239564acefc20aebeb92add4bc1efad90e4a727d5a606e6317e621a190d",
+        "src/geistfabrik/cluster_labeling.py": "23afd8281670e4203a10bd592037b435b5672a5dff4823fe37756b97ad8c3f6b",
+        "src/geistfabrik/clustering_analysis.py": "5e1ea454eca8dd9a98ab9c07803056d74996d4273f5550227d3dec54475c2944",
+        "src/geistfabrik/commands/__init__.py": "f78b36fd2b26da58bcf8004bda6a8603b0ef2a0bad53aa68f46a6c13dace92bf",
+        "src/geistfabrik/commands/base.py": "fc4381fb463b51ddbf0e00534a84f2e6ad4ffd7c220d0b78784056ee7459ac21",
+        "src/geistfabrik/commands/batch_runner.py": "42282920c743c428a12c05048da6c1cba0d0b2520a12da213fe0d24256cd44cf",
+        "src/geistfabrik/commands/initialize.py": "4da554c76a4a30657079bab79e146e0e184181c676205391f94b1ac0a66deb59",
+        "src/geistfabrik/commands/invoke.py": "32053930e66fd2396cf64909e890c51a7645ec9af6f1ff25e2efcfcc092f6594",
+        "src/geistfabrik/commands/runner.py": "ef067425d250c72c665aaa0c5b5de687c1b2d4bdf70a83f25729c398b2a62fbc",
+        "src/geistfabrik/commands/stats.py": "b110f0d6c78cf326a0627591d4c7272d23f5306b9db4043b9a1c286e7d3dcffb",
+        "src/geistfabrik/commands/topics.py": "aa86b7436318470a002d8b3040fd46fc7496fea627b93cae2eddf1d49f3d0d86",
+        "src/geistfabrik/commands/validate.py": "d8cb43fc88b082e0657a07eaecc6e1ab557bc7616e446b20489ee0c03da6aef2",
+        "src/geistfabrik/config.py": "199f9f6c6ad73c15e419c5b5d89c52a296f95f88e058e3a97e91a91dfb2fb315",
+        "src/geistfabrik/config_loader.py": "d2da927a8a764973fdcd1226101ba357f9d1d5346b1980186cd71de757f500e7",
+        "src/geistfabrik/content_extraction.py": "65a553ae7bc5897bb21e560f3f8a921288dedbc52c15a214def76926dee1cdae",
+        "src/geistfabrik/date_collection.py": "5fcb35fcabecb6c1b32109e53ea724193d800238391a6877602a8b6060cbaf40",
+        "src/geistfabrik/default_geists/__init__.py": "09e9698ab517785e4f13264d51c979f6937f4ee397400a01e7fc106636f096e3",
+        "src/geistfabrik/default_geists/code/__init__.py": "c7fb33ba8474cdd7b0b9e017a7e072d64611b76b5ee798d0a49926af5679f4f7",
+        "src/geistfabrik/default_geists/code/assumption_challenger.py": "06694b4e158e0a9cd16758e558eaf2661eb27d78b167e80937d6dfdb3fdb5193",
+        "src/geistfabrik/default_geists/code/attention_shift.py": "48a0809ffd7dd1f247351503814a7368312dee5329b5bddb4adfae0eabd42aa7",
+        "src/geistfabrik/default_geists/code/bridge_builder.py": "9a3760e2d9d2583165f2a057c17184ed435bfebc2d83919ebbd715f73d8648d2",
+        "src/geistfabrik/default_geists/code/bridge_hunter.py": "699362529ca8e9c78b8097741442dc37bb2a868fef6088725c4d7095510efcea",
+        "src/geistfabrik/default_geists/code/claim_harvester.py": "9132f7a5107ed4db2afa37f884b45b648c8fdbab9cbd02d5809d499a117effb9",
+        "src/geistfabrik/default_geists/code/cluster_mirror.py": "fc5acbd2bc9fe2c53e95789879283598fba161708fdb5681243eb02ef5aa474f",
+        "src/geistfabrik/default_geists/code/concept_cluster.py": "6735e0c106a1b8fdd9b36364de7a9c55cafbb781ff3b65a31538e7d035e23190",
+        "src/geistfabrik/default_geists/code/concept_drift.py": "832e120f55b1465c138ad6405eb4288b80febc574d7943131aa5e9e6cb9fdb41",
+        "src/geistfabrik/default_geists/code/convergent_evolution.py": "7718f4da93db501f88c1ca520991a242e6a88cb94698e4a87b3d3c6b4479f6ca",
+        "src/geistfabrik/default_geists/code/creation_burst.py": "bed4fb01fb3d98c1d23428f468ceb339aac644482ff44193104ab2bcab51446f",
+        "src/geistfabrik/default_geists/code/creative_collision.py": "b2c40d9438b0711a1b519276631cd3a6d53d7aaabeea16bcd4531f3a79c26cce",
+        "src/geistfabrik/default_geists/code/cyclical_thinking.py": "92cafd8b74a705a73c9084e60e9d71e80f74be72983340c2cde6143870ef0e41",
+        "src/geistfabrik/default_geists/code/definition_harvester.py": "cfd1f175aa27b7f6f46cf2d557478ae3633d48e6fc46918168982ad1a4a683b1",
+        "src/geistfabrik/default_geists/code/density_inversion.py": "d1dd0b4e3be700dc938a82a348bca38ef748a394e9050ae7a326930bcceaca9c",
+        "src/geistfabrik/default_geists/code/divergent_evolution.py": "c66f51a308a8be558f074d0123ee24823efcda561dc786772f93ea8c82f9024e",
+        "src/geistfabrik/default_geists/code/hidden_hub.py": "d4b455a18f01ba78f3609c3937d61d58eadd89b8a12be4703ced45001929bd4a",
+        "src/geistfabrik/default_geists/code/hypothesis_harvester.py": "b7dcd4e07601a0b22e630de336452bd908a417c94b2ea4ee945db312ff25bd12",
+        "src/geistfabrik/default_geists/code/link_density_analyser.py": "1b0e21746e96ceec1607fe77e9e742a410bb04906e7044d9b2a562113a5cf399",
+        "src/geistfabrik/default_geists/code/metadata_driven_discovery.py": "2e61093bfc28a2e9ee0aff40f7392004a288416348d5adb60da68a83f584f9c7",
+        "src/geistfabrik/default_geists/code/method_scrambler.py": "a44a21ebb73ad84176cd234d8522ad482769687a01d82206da5d0f7390cbd0fb",
+        "src/geistfabrik/default_geists/code/orphan_connector.py": "8df7a5acca2dda741624ecf52a27318026d357dbfee2c332e3cadaec9319e9bd",
+        "src/geistfabrik/default_geists/code/pattern_finder.py": "7cda687785dd7e0481a56db9d8fa4c846e66f054b8d3e8951023c26e96c5b4c3",
+        "src/geistfabrik/default_geists/code/question_generator.py": "08ff6701201c605b2af2b6adc03efa5fc75b82ccc81b2dc2d566e1efe134a410",
+        "src/geistfabrik/default_geists/code/question_harvester.py": "00d3ab93bdc3a7073ac95c6d721b10eed815fb967d105ba526afb2b52543fc98",
+        "src/geistfabrik/default_geists/code/quote_harvester.py": "e28f1180cda42ea5e653b549b889da58dcf491e2d39b0d1eed6c5eac970ec563",
+        "src/geistfabrik/default_geists/code/recent_focus.py": "ec7a65bbe7e2fdfd3be8b2e2c84425601db619bb77174766992e71e5ba7a0af1",
+        "src/geistfabrik/default_geists/code/scale_shifter.py": "7e66f56410696bc22cccf0c5272c148d06b8cd6b87bc06b28763211c91dd27c8",
+        "src/geistfabrik/default_geists/code/seasonal_patterns.py": "f72d2537566c49daf7f9df7a9aa0bda5fa250eb7ac32c4fc29293c3031d26702",
+        "src/geistfabrik/default_geists/code/self_and_other.py": "e0e7893b564e4e959e0821cfab7814e51acfd453f66403f43e643b1f253b6310",
+        "src/geistfabrik/default_geists/code/sentence_variance.py": "bedaac4fca6bc074194ac603de34827229685fe9331f4f9a9f1c7dd9f544e1d0",
+        "src/geistfabrik/default_geists/code/structure_diversity_checker.py": "84dab45ea2b5b1a94882eab26b934611bfbea4773043afe2c2e2a7249a5155a7",
+        "src/geistfabrik/default_geists/code/stub_expander.py": "e9f71ca36717b588cc2ef5aa7d63270bb83bb7b752f518f0f6cf0abd8b8dd3bb",
+        "src/geistfabrik/default_geists/code/surprisal.py": "f8202fa10d3d29b7f69c762ed754104ea73b35b0f7f7dabbc796c09931383dc5",
+        "src/geistfabrik/default_geists/code/task_archaeology.py": "0c0ad622d36b86a6893c4b334fed07ee3dfac403337c7f75c5e4080ec18c9e0d",
+        "src/geistfabrik/default_geists/code/temporal_clustering.py": "b298eaefc8b003c7d32219c85b7f27e1c368982e994fc99a5f002c7f98d82172",
+        "src/geistfabrik/default_geists/code/temporal_drift.py": "900ef15c952d2ee58b4a0b9ea0a08fc649531d4c74ce53089a482c4691a7b221",
+        "src/geistfabrik/default_geists/code/this_time_last_year.py": "ecd587cb468fc05034d3fbd111d11ba4f856ab9858406c7ab4f9e29b5d659144",
+        "src/geistfabrik/default_geists/code/todo_harvester.py": "034d16d0258c82654b4996e0f4b762e20e310379876d91853655a72203b2b940",
+        "src/geistfabrik/default_geists/code/uncertainty_mapper.py": "dd5efce96f603446c9821ac1a55612db5d3ecdc7e1e01cf6b753ffd916c32683",
+        "src/geistfabrik/default_geists/code/vocabulary_expansion.py": "46477fc933a061c1dcf0a2f47f68455d7be24fa8b3c0354d41c8b8cf64a6de85",
+        "src/geistfabrik/default_geists/code/voice_absence.py": "5db82b6f1280098b8388f09375989fae21343044b2713ecf0dd5991a54b6f515",
+        "src/geistfabrik/default_geists/code/word_burst.py": "9b136d204124f39961cb23840b04a1a88aecbfcf8165bff8e55ec5e6cd801154",
+        "src/geistfabrik/default_geists/tracery/__init__.py": "59e6d36d9c296f2ad8e2eca95f5757acabe5afe766d984446bc43142ff4d48a1",
+        "src/geistfabrik/document_rate.py": "68e90198cbebfea489ceab87338135f70dbb9f35938807e7f6aecb9a97619ee4",
+        "src/geistfabrik/embedding_metrics.py": "49db397f826ba056b092591366873e07b97afed7cfdbe8da795fc6c88ff91d3c",
+        "src/geistfabrik/embeddings.py": "450fab68097af636ed606aa98d0363d26e45b45a74e065d7427c7b9cd8198b34",
+        "src/geistfabrik/evidence_identity.py": "ab3499253639c8563bad3eebccafe0bcd603a068aede1abf6edab30160dd7b75",
+        "src/geistfabrik/execution_timeout.py": "8732e57865a5e2f8a11f9e14c99e8f75796ae716082692377b5fc6b71b381436",
+        "src/geistfabrik/filtering.py": "9e82b79246188c5814550be8537c39c8930367ff63d5d133c6e571fb107b61ef",
+        "src/geistfabrik/function_registry.py": "076f67858f296465aba4e121702590cffb7d37a5e030935ed7bb668987efce7c",
+        "src/geistfabrik/geist_executor.py": "05a8ec775111a2a93350c89d89cc9691c26dc98d6d446ecbdf8fbd7d21bb2fd6",
+        "src/geistfabrik/geist_status.py": "63a97b3a687a0c85cfc4c2a1e2e65a44943e16a5db9adba810b6fc5f8689c2c1",
+        "src/geistfabrik/graph_analysis.py": "8e97c9fd231d30fa4cda83661d8132ce4583af587f084e725e8bef926c454550",
+        "src/geistfabrik/journal_writer.py": "956b8e1fd2599989cd7303e4016b75c2278842dbc5432ae1f9fbd18420c49ffc",
+        "src/geistfabrik/lexical_candidacy.py": "e82075d3cafe59302692f15d4fd4ba88ee7fb4f82b3ac98b331f0ca447e7e7b1",
+        "src/geistfabrik/lexical_html.py": "af512970cc058b6b5b7200db2fa716afeea1672459b296d1de4f7f1d7193f59d",
+        "src/geistfabrik/lexical_index.py": "1974edf2d53a4408b675856201f8bfb92bfacf3ac28679e1cc26bd492eac3ec7",
+        "src/geistfabrik/lexical_presence.py": "957972b25336e91dd1e7a27cece4509d759e1a22ce8ce652c8c8387af879317e",
+        "src/geistfabrik/markdown_parser.py": "c1f1dd928584724b260a516622fcefd1c01b9aa1c815f259ed06f8ee4e97eae8",
+        "src/geistfabrik/metadata_system.py": "b08192743aad7e2d1adf3b5897fa113958fa8c80e9a08234d881ffa2f1dd5946",
+        "src/geistfabrik/model_data/__init__.py": "54c5fc6bfa094b88027a15d5f00251eea069723eb351c2fdc20a78f616c6e74c",
+        "src/geistfabrik/models.py": "da4cdbe64b9bdd4c7c6e6bb9b0d1be68b6fd0481acc634cdf7e867cac534e6ab",
+        "src/geistfabrik/path_safety.py": "dfca5b7a5382c178614ec6a2a205b16479a4d8fb71f31c4faf998273d05b31c6",
+        "src/geistfabrik/schema.py": "4bd670ef22bbbbdf0cbdcd53dcf9850f6c976b32aa7d50caaa0095ca720ecb37",
+        "src/geistfabrik/semantic_vectors.py": "7b54cfb25770b60bcdf8a9697de0ac731f53642daf43eef677376587a6a05589",
+        "src/geistfabrik/session_time.py": "de15e2f1dcbe4e82824da48d7c938d0be39cae153e28958f90bfb9a18b53839b",
+        "src/geistfabrik/similarity_analysis.py": "ecdb9c8f90dff2abaa8f5d88fd8d8a45c1b48d5ec6dea762938fa6a8ae8f9985",
+        "src/geistfabrik/source_eligibility.py": "4cc71065f051f285ebcdc75e62916157bfffabc3ab63920c8ca4fc97ffe224ca",
+        "src/geistfabrik/sqlite_transaction.py": "eb6c5e76be05fbd578f4dfcbe2108d769ca11660c4dd171b2de64271067376fd",
+        "src/geistfabrik/stats.py": "95d20f3123d1315ae4ecfab30480b45048a55e610b083e9d50da1aff095db4a0",
+        "src/geistfabrik/stats_formatter.py": "fe10667a6c9982c6438a0ea29f2c9ca41a7339b5212199ed537cd410c3a51254",
+        "src/geistfabrik/suggestion_limits.py": "ef5e75d01126750335b379f630419fd9ec4fcd62416b26697790268795bfc498",
+        "src/geistfabrik/temporal_analysis.py": "6578a5e01f58c6d940cd0c4dcfa93b28f1761823986a5d1d9bcbad3a2837952c",
+        "src/geistfabrik/text_embeddings.py": "ddb94956f96f8daa4d039e607b165f6ca66fb27e71bcf686d736ef75a3060653",
+        "src/geistfabrik/topic_grammar.py": "30b37b2613f4674e02023cbbdbf2f6f7d02bfab6745a5f3555852fd6b986da50",
+        "src/geistfabrik/topic_selection.py": "e1decef620a5dcee8ce959c5ca94d94883974dd92947ae63942aa75e9c3659ad",
+        "src/geistfabrik/topic_text.py": "e968e42c772eb20f239f773986824c4bb76d8a677bc339a9ffec0918966210d0",
+        "src/geistfabrik/topics.py": "812f5774fc8768aadbd2d7f37f7838d539ed5d6e1e437965fcef19870a87e24f",
+        "src/geistfabrik/tracery.py": "030450918b0c714647fc08bcb83793ab76e10544c0d76f85dcfe50065907e155",
+        "src/geistfabrik/validator.py": "53f8c5393eb25f389c53323eb2d36c25e7f6c2452d8c0a44d468755c86291e1d",
+        "src/geistfabrik/vault.py": "5a3e45c24efc76e55e3a36d9c72e2b95e9cae39f639f77ee9766e0302207f473",
+        "src/geistfabrik/vault_context.py": "69efa49f0553f31f78bab6ce7d0b14409498f44cd46777b2c7f6062a8d210e94",
+        "src/geistfabrik/vector_math.py": "e9e5fb5622f5336bf42dcaf4e92d50d0eaa99f80a4eeec972c55a3e6914f10b9",
+        "src/geistfabrik/vector_search.py": "dd515e2cb012848347da7b8c15e0321f7c458de82f4318d819e7da0ad593e397",
+        "src/geistfabrik/voice_analysis.py": "2ed635646ea02948dad2ec17c3edd287bd87745e500c6548d37c86b6f12fff0b",
+        "src/geistfabrik/word_burst.py": "4c631a13cdf8d8c8e7b90e255020d087ebc0807a75c19f4371a3a0ea1b7248f5",
+        "src/geistfabrik/word_burst_analysis.py": "6fa9cbc7ac48c12d4a657202fda06cb767e4377aef6862edafa880bf640b582f",
+        "src/geistfabrik/word_burst_sparse.py": "9518dd1e43bdeae8148bd63f6dd6933d7ded3441c9ba9d2242c34156cecf4d82"
+      },
+      "lock_sha256": "72159a0d36bf418b74b905732f04e8412f9c888c7de8147f9e47e4000107da12",
+      "model_files": {
+        "models/all-MiniLM-L6-v2/1_Pooling/config.json": "c81049107e2654fc73dca52288212b6a4def66b5e819e47c2da10c96f1db002d",
+        "models/all-MiniLM-L6-v2/LICENSE.apache-2.0": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "models/all-MiniLM-L6-v2/NOTICE": "22abb11ef648954cba26a916fcf661de4dd3078cd8fbd7d6ac97137ab8ac7f9f",
+        "models/all-MiniLM-L6-v2/README.md": "a1ccde82a144fd20cf7f6461fdeadb58d7500a7e76e9d5d5e560cace49cd8cfc",
+        "models/all-MiniLM-L6-v2/config.json": "690af9cc80966511549996e93b5d1ee6811011f53208da7c697310ef92795b43",
+        "models/all-MiniLM-L6-v2/config_sentence_transformers.json": "2115e947ea5c776a0e37712e678cbf7660ac3d6efcf4e4df205aeb4fcb3bc406",
+        "models/all-MiniLM-L6-v2/model.safetensors": "1377e9af0ca0b016a9f2aa584d6fc71ab3ea6804fae21ef9fb1416e2944057ac",
+        "models/all-MiniLM-L6-v2/modules.json": "21ddb3037a55ebf4549eb5c1dc44c3f28f10b56ec7f1335c92fd90e5b30d88ac",
+        "models/all-MiniLM-L6-v2/sentence_bert_config.json": "be4506c789b81981e0fcaebaa7749e8dd9cc2daa0fc8f54caba6d5f2e225822e",
+        "models/all-MiniLM-L6-v2/special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+        "models/all-MiniLM-L6-v2/tokenizer.json": "4084ce5afffa730ba5697e3e81ec5707e14b13ad1bace0cc43bb0bdb411cfdcf",
+        "models/all-MiniLM-L6-v2/tokenizer_config.json": "c128cee663cc23ce44cf253471d2a538d1623c7c3ead5e465b13519a017ca1f0",
+        "models/all-MiniLM-L6-v2/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    }
+  },
+  "archives": {
+    "cached-source.json.gz": "8e4bb47b5d56d6cc51b9e2ee2351531de0721fc9bd3817b65213862e1e597221",
+    "cold-write.json.gz": "96f0e660916bdb688bc04f02f1b8dd360a1c1b20859d5db9630eb09fd5659102",
+    "edit-write.json.gz": "39f1329fdac89755c252ba3d6e8de7310f1bbb9cd278a450b40cae0b69acf0ad",
+    "history-preview.json.gz": "9921bf2bf9b0247c7fb281648db0e1147d025eb62b63f570deee5382566a207d",
+    "unfiltered.json.gz": "f2ec9dd6ab7f8da5c7a77b3db0d23c691db8b8af4b8fcf36aecd9ea3d36d187e",
+    "warm-preview.json.gz": "dc939485bc7d3c18adeea56fd8eb686afeb972c321e7dc9908a63014399efa48"
+  }
+}
