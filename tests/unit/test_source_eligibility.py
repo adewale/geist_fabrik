@@ -248,3 +248,57 @@ def test_pairwise_links_agree_with_graph_on_excluded_aliases(
     orphan_paths = {note.path for note in context.orphans()}
     assert ambiguous_path in orphan_paths
     assert unresolved_path not in orphan_paths
+
+
+def test_folder_exclusions_follow_directory_identity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """APFS lookup resolves a different spelling than directory iteration returns."""
+    builder = VaultBuilder(tmp_path)
+    idea = builder.note("Idea", "A real orchard idea")
+    journal = builder.note("Saved", "journal orchard", folder="Geist Journal")
+    template = builder.note("Scaffold", "template orchard", folder="templates")
+    secret = builder.note("Secret", "private orchard", folder="work/PRIVATE")
+    # Exercise native case-insensitive lookup where available. Else stand in
+    # for the filesystem at lstat only. Keep real device and inode numbers.
+    aliases = {
+        tmp_path / "geist journal": tmp_path / "Geist Journal",
+        tmp_path / "Templates": tmp_path / "templates",
+        tmp_path / "Work": tmp_path / "work",
+        tmp_path / "work/Private": tmp_path / "work/PRIVATE",
+    }
+    if not (tmp_path / "geist journal").exists():
+        original = Path.lstat
+        monkeypatch.setattr(Path, "lstat", lambda path: original(aliases.get(path, path)))
+
+    initial = builder.build()
+    vault = initial.vault
+    vault.config.filtering.exclude_paths = ["Work/Private/"]
+    vault.config.lexical_analysis.exclude_paths.append("Work/Private/")
+    vault.sync()
+    ctx = VaultContext(vault, initial.session)
+    assert [n.path for n in ctx.notes()] == [idea]
+    assert [n.path for n in ctx.journal_notes()] == [journal]
+    assert ctx.get_note(journal) is not None  # Explicit journal lookup still works.
+    assert ctx.get_note(template) is None
+    assert not ctx.references_allowed([secret])
+    assert set(ctx.get_all_embeddings()) == {idea}
+    assert all(len(rows) == 1 for _, _, rows in ctx.session_embeddings_by_session())
+    assert {n.path for ns in ctx.notes_grouped_by_creation_date().values() for n in ns} == {idea}
+    counts = dict(vault.db.execute("SELECT path, counts_json FROM lexical_notes"))
+    assert counts[idea] != "{}"
+    assert counts[journal] == counts[template] == counts[secret] == "{}"
+    assert vault.config.filtering.exclude_paths == ["Work/Private/"]
+
+
+def test_distinct_folders_are_not_collapsed_or_followed(tmp_path: Path) -> None:
+    builder = VaultBuilder(tmp_path)
+    public = builder.note("Public", "A real user note", folder="Geist Journal")
+    second = builder.note("Another", "More notes", folder="templates")
+    if (tmp_path / "geist journal").exists():
+        pytest.skip("Distinct names require a case-sensitive volume")
+    builder.journal("Saved", "An actual saved session")
+    (tmp_path / "Templates").symlink_to(tmp_path / "templates", target_is_directory=True)
+    ctx = builder.build()
+    assert {n.path for n in ctx.notes()} == {public, second}
+    assert [n.path for n in ctx.journal_notes()] == ["geist journal/Saved.md"]
