@@ -12,6 +12,7 @@ import platform
 import sqlite3
 import subprocess
 import sys
+from datetime import UTC, datetime
 from importlib.metadata import distributions
 from pathlib import Path
 from statistics import median
@@ -219,7 +220,10 @@ def main() -> int:
     if platform.system() != "Linux":
         parser.error("peak RSS units in this runner require Linux")
     result = benchmark(args.reference.resolve(), args.candidate.resolve(), args.pairs, args.notes)
+    cpu_quota = Path("/sys/fs/cgroup/cpu.max")
+    cpu_info = Path("/proc/cpuinfo").read_text()
     result["environment"] = {
+        "completed_at_utc": datetime.now(UTC).isoformat(),
         "python": sys.version,
         "platform": platform.platform(),
         "thread_limits": THREADS,
@@ -227,7 +231,16 @@ def main() -> int:
         "pairs": args.pairs,
         "os_page_cache": "not cleared",
         "installed_packages": {dist.metadata["Name"]: dist.version for dist in distributions()},
-        "cpu_quota": Path("/sys/fs/cgroup/cpu.max").read_text().strip(),
+        "cpu_quota": cpu_quota.read_text().strip() if cpu_quota.is_file() else "unknown",
+        "cpu_model": next(
+            (
+                line.split(":", 1)[1].strip()
+                for line in cpu_info.splitlines()
+                if line.startswith("model name")
+            ),
+            "unknown",
+        ),
+        "affinity_cpu_count": len(os.sched_getaffinity(0)),
     }
     result["sources"] = {}
     for arm, root in (("reference", args.reference), ("candidate", args.candidate)):
