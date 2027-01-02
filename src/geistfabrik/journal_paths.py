@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from .config import GEIST_JOURNAL_DIR
+from .source_eligibility import folder_aliases
 
 JOURNAL_PREFIXES = (f"{GEIST_JOURNAL_DIR}/",)
 
@@ -16,9 +17,9 @@ def geist_journal_prefixes(vault_path: Path) -> tuple[str, ...]:
     Resolve once per sync or context, rather than doing filesystem I/O per note.
     """
     journal = vault_path / GEIST_JOURNAL_DIR
+    prefixes = set((*JOURNAL_PREFIXES, *folder_aliases(vault_path, JOURNAL_PREFIXES)))
     if not journal.is_dir():
-        return JOURNAL_PREFIXES
-    prefixes = set(JOURNAL_PREFIXES)
+        return (*JOURNAL_PREFIXES, *sorted(prefixes.difference(JOURNAL_PREFIXES)))
     for candidate in vault_path.iterdir():
         try:
             if candidate.samefile(journal):
@@ -26,7 +27,7 @@ def geist_journal_prefixes(vault_path: Path) -> tuple[str, ...]:
         except OSError:
             # An unrelated entry may disappear or be unreadable during discovery.
             continue
-    return tuple(sorted(prefixes))
+    return (*JOURNAL_PREFIXES, *sorted(prefixes.difference(JOURNAL_PREFIXES)))
 
 
 def is_geist_journal_path(path: str, prefixes: tuple[str, ...] = JOURNAL_PREFIXES) -> bool:

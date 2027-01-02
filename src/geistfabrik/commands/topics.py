@@ -35,6 +35,7 @@ class TopicsCommand(BaseCommand):
             vault.db,
             context.config.filtering.exclude_paths,
             journal_prefixes=geist_journal_prefixes(vault.vault_path),
+            root=vault.vault_path,
         )
         with index.read_snapshot():
             report = self._report(vault, index)

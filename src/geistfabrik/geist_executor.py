@@ -361,45 +361,7 @@ class GeistExecutor:
                 except (TypeError, ValueError) as exc:
                     raise type(exc)(f"Geist {geist_id} {exc}") from exc
 
-                profile_stats = self._finalize_profiler(profiler, geist_id)
-
-                # Calculate execution time
-                end_time = time.perf_counter()
-                execution_time = end_time - start_time
-
-                # A successful run clears any accumulated consecutive-failure
-                # count (transient failures should not permanently penalise).
-                # Always reset persistent state: another connection may have
-                # recorded a failure after this executor loaded its local copy.
-                if self.status_store is not None:
-                    self.status_store.record_success(geist_id)
-                geist.failure_count = 0
-                geist.is_enabled = True
-
-                # Log success
-                self.execution_log.append(
-                    {
-                        "geist_id": geist_id,
-                        "status": "success",
-                        "suggestion_count": len(suggestions),
-                    }
-                )
-
-                profile = GeistExecutionProfile(
-                    geist_id=geist_id,
-                    status="success",
-                    total_time=execution_time,
-                    suggestion_count=len(suggestions),
-                    function_stats=profile_stats,
-                )
-                self.execution_profiles.append(profile)
-
-                # Warn if slow (approaching timeout)
-                if execution_time > self.timeout * 0.8:
-                    self._warn_slow_geist(geist_id, execution_time)
-
-                return suggestions
-
+                suggestion_count = len(suggestions)
         except GeistTimeoutError:
             profile_stats = self._finalize_profiler(profiler, geist_id)
 
@@ -448,6 +410,46 @@ class GeistExecutor:
             )
             self._handle_failure(geist_id, "exception", error_msg, traceback.format_exc())
             return []
+
+        # Only a clean exit from the deadline scope claims success. Keep the
+        # entire settlement outside the plugin exception handlers so a host
+        # error after commit cannot record a second outcome.
+        profile_stats = self._finalize_profiler(profiler, geist_id)
+
+        execution_time = time.perf_counter() - start_time
+
+        # A successful run clears any accumulated consecutive-failure
+        # count (transient failures should not permanently penalise).
+        # Always reset persistent state: another connection may have
+        # recorded a failure after this executor loaded its local copy.
+        if self.status_store is not None:
+            self.status_store.record_success(geist_id)
+        geist.failure_count = 0
+        geist.is_enabled = True
+
+        # Log success
+        self.execution_log.append(
+            {
+                "geist_id": geist_id,
+                "status": "success",
+                "suggestion_count": suggestion_count,
+            }
+        )
+
+        profile = GeistExecutionProfile(
+            geist_id=geist_id,
+            status="success",
+            total_time=execution_time,
+            suggestion_count=suggestion_count,
+            function_stats=profile_stats,
+        )
+        self.execution_profiles.append(profile)
+
+        # Warn if slow (approaching timeout)
+        if execution_time > self.timeout * 0.8:
+            self._warn_slow_geist(geist_id, execution_time)
+
+        return suggestions
 
     def execute_all(self, context: VaultContext) -> dict[str, list[Suggestion]]:
         """Execute all enabled geists in load order.

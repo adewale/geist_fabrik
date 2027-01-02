@@ -25,6 +25,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Topic indexing now shares source eligibility, persists physical provenance,
   preserves discovery failures, and rejects hidden Markdown/HTML metadata.
   Validation enforces the committed dependency lock and frozen quality gates.
+- Link-density analysis counts body words without computing unrelated voice
+  metadata, retaining user inference overrides, and reads graph degrees directly
+  from flat adjacency offsets. Note body projection imports its parser only on
+  uncommon fallback paths; empty graph queries avoid temporary array slices.
+- Note ingestion and analysis share validated frontmatter/body representations;
+  bounded YAML loading enforces quotas in a single composition pass. Lexical
+  capture reuses its grammar and streams visible text into tokenization.
+- Link traversal uses a canonical graph with dense note IDs and flat adjacency
+  arrays. Unlinked-pair and phrase-isolation checks avoid repeated path resolution
+  and string-pair hashing while retaining source boundaries and traversal order.
+  Backlink/outgoing APIs return independent lists, so caller mutations cannot
+  corrupt subsequent graph queries.
+- CPU embedding batches are bounded to reduce the model's working set; GPU
+  batching and the full-precision model remain unchanged.
 - Schema v15 retains captured evidence across operational pauses and extraction
   changes, establishes confirmed baselines on resume, and captures newly seen
   notes after bootstrap. Disabled word-burst geists skip lexical indexing.
@@ -259,6 +273,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `benchmarks/perf_before_after.py` cover before/after measurement.
 
 ### Fixed
+- Forced journal writes now scope cleanup to the writer's generation under
+  the database lock. New writes commit a per-date generation with the
+  suggestion rows so recovery can restore an earlier edit even when the
+  rewritten suggestions are identical or empty. Pending files from older
+  versions still use the previous row comparison.
+- The plugin timeout ends before the host records success. A deadline during
+  status persistence or logging can no longer count the same result twice.
+- Same-day creation bursts now order notes by vault-relative path, so
+  indexing order no longer changes the result. Bursts over 100 notes keep
+  the full count and cite the first 100, within the host's reference limit.
 - A block-reference link written with a space before an empty heading marker
   (`[[Note #^id]]`) no longer yields the target `"Note "` with a trailing space;
   re-parsing a rendered link now returns the same link.

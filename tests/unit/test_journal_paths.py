@@ -107,6 +107,7 @@ def test_upgrade_clears_unchanged_mixed_case_journal_lexical_counts(
     with monkeypatch.context() as old:
         old.setattr(lexical_index, "EXTRACTION_VERSION", 7)
         old.setattr("geistfabrik.vault.geist_journal_prefixes", lambda root: JOURNAL_PREFIXES)
+        old.setattr(Vault, "lexical_options", lambda self: self.config.lexical_analysis)
         vault = Vault(tmp_path)
         vault.sync()
     try:

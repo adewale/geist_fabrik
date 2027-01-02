@@ -66,10 +66,12 @@ class TopicIndex:
         exclude_paths: Sequence[str] = (),
         *,
         journal_prefixes: tuple[str, ...] = JOURNAL_PREFIXES,
+        root: Path | None = None,
     ):
         self.db = db
         self.exclude_paths = tuple(sorted(set((*exclude_paths, *journal_prefixes))))
-        self._eligibility = SourceEligibility((*self.exclude_paths, "_geistfabrik/"))
+        self._eligibility = SourceEligibility((*self.exclude_paths, "_geistfabrik/"), root=root)
+        self.exclude_paths = tuple(sorted(set(self._eligibility.exclude_paths)))
 
     def _excluded(self, path: str, source_file: str | None = None) -> bool:
         return not self._eligibility.allows(path, source_file)

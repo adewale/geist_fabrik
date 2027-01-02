@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from geistfabrik.default_geists.code import creation_burst
+from geistfabrik.suggestion_limits import validate_geist_suggestions
 from geistfabrik.vault_context import VaultContext
 from tests.fixtures.helpers import VaultBuilder, assert_valid_suggestions
 from tests.fixtures.temporal import BASE16, set_session_text
@@ -264,3 +265,34 @@ def test_creation_burst_names_three_rewrites_then_counts_the_rest(tmp_path):
     )
     assert sentence.endswith(" and 2 more.")
     assert sentence.count("[[") == 3
+
+
+def test_creation_burst_independent_of_insertion_order(tmp_path):
+    """Rebuilding the index in a different order cannot change text or citations."""
+    builder = VaultBuilder(tmp_path)
+    for title in ("Zulu", "Alpha", "Echo", "Bravo"):
+        builder.note(title, "An observation.", created=BURST_DAY)
+    ctx = builder.build()
+    [before] = creation_burst.suggest(ctx)
+    # Reverse SQLite's table order without changing any note or its path.
+    ctx.db.execute("UPDATE notes SET rowid = -rowid")
+    ctx.db.commit()
+    [after] = creation_burst.suggest(ctx)
+    assert before.notes == after.notes == ["Alpha", "Bravo", "Echo", "Zulu"]
+    assert before.text == after.text
+
+
+def test_creation_burst_bounds_references_but_keeps_actual_total(tmp_path):
+    """In 404 notes, 101 qualifies as a burst and 102 is an import."""
+    for n in (100, 101, 102):
+        ctx = _burst_vault(tmp_path / str(n), {BURST_DAY: n, OTHER_DAY: 404 - n})
+        suggestions = creation_burst.suggest(ctx)
+        if n == 102:
+            assert suggestions == []
+            continue
+        [suggestion] = suggestions
+        validate_geist_suggestions(suggestions)
+        assert suggestion.notes == sorted(f"Burst 0210 {i}" for i in range(n))[:100]
+        assert f"you created {n} notes" in suggestion.text
+        assert f"and {n - 8} more." in suggestion.text
+        assert suggestion.text.count("[[") == 8

@@ -305,6 +305,12 @@ seeded from the same date mixed with its geist id. Reproducibility therefore req
 ordered configuration, vault snapshot, retained history, and model artifact;
 preview and write use the same generation path.
 
+For `creation_burst`, notes created on the same day are ordered by full
+vault-relative path, including virtual note paths. The prompt counts every
+eligible note on the chosen day. It displays up to eight names and attaches
+the first 100 references. Rewrite reporting uses those cited notes. This
+can change citation order relative to older indexes that used insertion order.
+
 **Enable/Disable Geists**: Set any geist to `false` to disable it:
 ```yaml
 default_geists:
