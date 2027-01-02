@@ -13,6 +13,7 @@ from typing import Any
 from .config import MAX_NOTE_BYTES, semantic_cache_key
 from .config_loader import GeistFabrikConfig, load_config
 from .date_collection import is_date_collection_note, split_date_collection_note
+from .journal_paths import geist_journal_prefixes
 from .lexical_index import LexicalIndex
 from .markdown_parser import (
     MarkdownLimitError,
@@ -117,7 +118,13 @@ class Vault:
                 with owned_transaction(self.db, "Vault.sync"):
                     self._topic_sync_errors = {}
                     self._topic_source_identities = {}
-                    lexical = LexicalIndex(self.db, self.config.lexical_analysis, datetime.now(UTC))
+                    journal_prefixes = geist_journal_prefixes(self.vault_path)
+                    lexical = LexicalIndex(
+                        self.db,
+                        self.config.lexical_analysis,
+                        datetime.now(UTC),
+                        journal_prefixes=journal_prefixes,
+                    )
                     rebuild_lexical = (
                         lexical.prepare() if self.config.lexical_analysis_enabled else False
                     )
@@ -153,7 +160,11 @@ class Vault:
                         lexical.pause()
                     # Lexical capture can be expensive. Validate immediately before
                     # commit so edits during that work roll back and retry everything.
-                    TopicIndex(self.db, self.config.filtering.exclude_paths).synchronize(
+                    TopicIndex(
+                        self.db,
+                        self.config.filtering.exclude_paths,
+                        journal_prefixes=journal_prefixes,
+                    ).synchronize(
                         rebuild=rebuild_topics,
                         source_errors=self._topic_sync_errors,
                         source_identities=self._topic_source_identities,

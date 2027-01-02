@@ -21,10 +21,11 @@ from typing import (
 import numpy as np
 
 from .clustering_analysis import Cluster, format_cluster_label
-from .config import GEIST_JOURNAL_DIR, SEMANTIC_DIM
+from .config import SEMANTIC_DIM
 from .embeddings import Session
 from .evidence_identity import evidence_was_seen
 from .execution_timeout import GeistTimeoutError, execution_deadline, is_execution_timeout
+from .journal_paths import geist_journal_prefixes, is_geist_journal_path
 from .lexical_index import lexical_excerpt
 from .markdown_parser import parse_frontmatter
 from .models import Link, Note, NoteLinkIndex
@@ -48,15 +49,6 @@ BRUTE_HDBSCAN_MAX_NOTES = 5000
 CLUSTERING_TIMEOUT_SECONDS = 120
 
 T = TypeVar("T")
-
-# Markdown checkbox tasks: "- [ ] open" / "- [x] done" (also * and + bullets)
-_JOURNAL_PREFIX = f"{GEIST_JOURNAL_DIR}/"
-
-
-def is_geist_journal_path(path: str) -> bool:
-    """True for session output written by the engine under ``geist journal/``."""
-    return path.startswith(_JOURNAL_PREFIX)
-
 
 #: batch_similarity() reads and fills the per-pair session cache only for
 #: matrices up to this many pairs (100 x 100). Above it, per-pair Python
@@ -293,6 +285,7 @@ class VaultContext:
             function_registry: Optional function registry for vault functions
         """
         self.vault = vault
+        self._journal_prefixes = geist_journal_prefixes(vault.vault_path)
         self.filtering_enabled = filtering_enabled
         self.session = session
         self.db = vault.db
@@ -389,7 +382,8 @@ class VaultContext:
         self._user_embeddings: dict[str, np.ndarray] = {
             path: vec
             for path, vec in self._embeddings.items()
-            if self._idea_source_allowed(path) and not is_geist_journal_path(path)
+            if self._idea_source_allowed(path)
+            and not is_geist_journal_path(path, self._journal_prefixes)
         }
 
     # Direct vault access (delegated)
@@ -432,7 +426,8 @@ class VaultContext:
             self._notes_cache = [
                 note
                 for note in self._all_notes()
-                if not is_geist_journal_path(note.path) and self._idea_source_allowed(note.path)
+                if not is_geist_journal_path(note.path, self._journal_prefixes)
+                and self._idea_source_allowed(note.path)
             ]
         return self._notes_cache
 
@@ -450,7 +445,11 @@ class VaultContext:
         Every other vault-wide lookup leaves these out. Use this only when a
         geist deliberately reasons about past sessions.
         """
-        return [note for note in self._all_notes() if is_geist_journal_path(note.path)]
+        return [
+            note
+            for note in self._all_notes()
+            if is_geist_journal_path(note.path, self._journal_prefixes)
+        ]
 
     def get_note(self, path: str) -> Note | None:
         """Get specific note by path.
@@ -466,7 +465,11 @@ class VaultContext:
         return self.vault.get_note(path)
 
     def _topic_index(self) -> TopicIndex:
-        return TopicIndex(self.vault.db, self.vault.config.filtering.exclude_paths)
+        return TopicIndex(
+            self.vault.db,
+            self.vault.config.filtering.exclude_paths,
+            journal_prefixes=self._journal_prefixes,
+        )
 
     def _topic_path(self, note: Note | str) -> str:
         if isinstance(note, Note):
@@ -1028,7 +1031,7 @@ class VaultContext:
                 target = full_index.resolve(link.target, note.path)
                 if (
                     target != note.path
-                    and not is_geist_journal_path(target or "")
+                    and not is_geist_journal_path(target or "", self._journal_prefixes)
                     and (target is None or self._idea_source_allowed(target))
                 ):
                     return True
@@ -1072,7 +1075,15 @@ class VaultContext:
             Dictionary mapping date strings (YYYY-MM-DD) to lists of notes
             created on that date, sorted by note count descending
         """
-        journal_filter = f"WHERE NOT path GLOB '{_JOURNAL_PREFIX}*'" if exclude_journal else ""
+        journal_filter = ""
+        parameters: list[str | int] = []
+        if exclude_journal:
+            journal_filter = "WHERE " + " AND ".join(
+                "substr(path, 1, ?) != ?" for _ in self._journal_prefixes
+            )
+            for prefix in self._journal_prefixes:
+                parameters.extend((len(prefix), prefix))
+        parameters.append(min_per_day)
 
         cursor = self.db.execute(
             f"""
@@ -1084,7 +1095,7 @@ class VaultContext:
             HAVING COUNT(*) >= ?
             ORDER BY COUNT(*) DESC
             """,
-            (min_per_day,),
+            parameters,
         )
 
         result: dict[str, list[Note]] = {}
@@ -1175,14 +1186,15 @@ class VaultContext:
             emb_cursor = self.db.execute(
                 """
                 SELECT note_path, embedding FROM session_embeddings
-                WHERE session_id = ? AND note_path NOT GLOB ?
+                WHERE session_id = ?
                 """,
-                (session_id, f"{_JOURNAL_PREFIX}*"),
+                (session_id,),
             )
             embeddings = [
                 decode_meaning_vector(embedding)
                 for path, embedding in emb_cursor.fetchall()
                 if self._idea_source_allowed(path)
+                and not is_geist_journal_path(path, self._journal_prefixes)
             ]
             date_str = datetime.fromisoformat(str(session_date)).strftime("%Y-%m-%d")
             result_list.append((session_id, date_str, embeddings))
@@ -1797,7 +1809,9 @@ class VaultContext:
         )
         historical: dict[str, np.ndarray] = {}
         for note_path, embedding_bytes in cursor.fetchall():
-            if not is_geist_journal_path(note_path) and self._idea_source_allowed(note_path):
+            if not is_geist_journal_path(
+                note_path, self._journal_prefixes
+            ) and self._idea_source_allowed(note_path):
                 historical[note_path] = decode_meaning_vector(embedding_bytes)
 
         if not historical or not self._user_embeddings:

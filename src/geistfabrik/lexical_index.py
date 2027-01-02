@@ -21,6 +21,7 @@ from markdown_it.rules_inline.backticks import backtick
 from markdown_it.token import Token
 
 from .config_loader import LexicalAnalysisConfig
+from .journal_paths import JOURNAL_PREFIXES
 from .lexical_html import HTMLProse
 from .lexical_presence import PresenceWriter
 from .markdown_parser import (
@@ -30,7 +31,8 @@ from .markdown_parser import (
 )
 from .models import Note, _normalise_vault_path
 
-EXTRACTION_VERSION = 7
+# Rebaseline existing indexes that may contain differently cased journal notes.
+EXTRACTION_VERSION = 8
 _REMOVED = re.compile(r"https?://[^\s)\]>]+", re.IGNORECASE)
 
 
@@ -379,6 +381,7 @@ class LexicalIndex:
     observed_at: datetime
     extracted: int = 0
     changed: int = 0
+    journal_prefixes: tuple[str, ...] = field(default=JOURNAL_PREFIXES, kw_only=True)
     _presence_writer: PresenceWriter | None = field(default=None, init=False, repr=False)
     _capture: bool = field(default=False, init=False, repr=False)
     _policy: str = field(default="", init=False, repr=False)
@@ -471,7 +474,7 @@ class LexicalIndex:
             paths.add(_normalise_vault_path(note.source_file))
         patterns = [_normalise_vault_path(pattern) for pattern in self.options.exclude_paths]
         excluded = any(
-            path.startswith(("_geistfabrik/", "geist journal/"))
+            path.startswith(("_geistfabrik/", *self.journal_prefixes))
             or any(
                 path.startswith(pattern) or fnmatch.fnmatchcase(path, pattern)
                 for pattern in patterns
