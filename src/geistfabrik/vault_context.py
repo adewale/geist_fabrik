@@ -31,7 +31,7 @@ from .models import Link, Note, NoteLinkIndex
 from .note_graph import NoteGraph
 from .semantic_vectors import decode_meaning_vector
 from .session_time import session_seed
-from .source_eligibility import SourceEligibility
+from .source_eligibility import SourceEligibility, folder_aliases
 from .sqlite_transaction import owned_transaction
 from .vault import Vault
 from .vector_math import SCORE_BLOCK_BYTES, UnitRows, _threshold
@@ -53,9 +53,9 @@ T = TypeVar("T")
 _JOURNAL_PREFIX = f"{GEIST_JOURNAL_DIR}/"
 
 
-def is_geist_journal_path(path: str) -> bool:
+def is_geist_journal_path(path: str, prefixes: tuple[str, ...] = (_JOURNAL_PREFIX,)) -> bool:
     """True for session output written by the engine under ``geist journal/``."""
-    return path.startswith(_JOURNAL_PREFIX)
+    return path.startswith(prefixes)
 
 
 #: batch_similarity() reads and fills the per-pair session cache only for
@@ -300,7 +300,18 @@ class VaultContext:
         self.deferred_analyses: set[str] = set()
         boundary = vault.config.filtering
         self.source_eligibility = SourceEligibility(
-            tuple(boundary.exclude_paths) if boundary.boundary_enabled else ()
+            tuple(boundary.exclude_paths) if boundary.boundary_enabled else (),
+            root=vault.vault_path,
+        )
+        self._journal_prefixes = (
+            _JOURNAL_PREFIX,
+            *folder_aliases(vault.vault_path, (_JOURNAL_PREFIX,)),
+        )
+
+        # Keep explicit journal lookup available without feeding a saved
+        # session back as evidence for a subsequent suggestion.
+        self._citation_sources = SourceEligibility(
+            (*self.source_eligibility.exclude_paths, *self._journal_prefixes)
         )
 
         # Deterministic randomness
@@ -383,14 +394,15 @@ class VaultContext:
         self._user_embeddings: dict[str, np.ndarray] = {
             path: vec
             for path, vec in self._embeddings.items()
-            if self._idea_source_allowed(path) and not is_geist_journal_path(path)
+            if self._idea_source_allowed(path)
+            and not is_geist_journal_path(path, self._journal_prefixes)
         }
 
     # Direct vault access (delegated)
 
     def references_allowed(self, targets: list[str]) -> bool:
         """Check complete evidence before a geist bounds its rendered references."""
-        return self.source_eligibility.references_allowed(self._all_notes_link_index(), targets)
+        return self._citation_sources.references_allowed(self._all_notes_link_index(), targets)
 
     def _idea_source_allowed(self, path: str) -> bool:
         """Use physical source identity even for virtual date-collection notes."""
@@ -426,7 +438,8 @@ class VaultContext:
             self._notes_cache = [
                 note
                 for note in self._all_notes()
-                if not is_geist_journal_path(note.path) and self._idea_source_allowed(note.path)
+                if not is_geist_journal_path(note.path, self._journal_prefixes)
+                and self._idea_source_allowed(note.path)
             ]
         return self._notes_cache
 
@@ -444,7 +457,11 @@ class VaultContext:
         Every other vault-wide lookup leaves these out. Use this only when a
         geist deliberately reasons about past sessions.
         """
-        return [note for note in self._all_notes() if is_geist_journal_path(note.path)]
+        return [
+            note
+            for note in self._all_notes()
+            if is_geist_journal_path(note.path, self._journal_prefixes)
+        ]
 
     def get_note(self, path: str) -> Note | None:
         """Get specific note by path.
@@ -981,7 +998,7 @@ class VaultContext:
                 target = full_index.resolve(link.target, note.path)
                 if (
                     target != note.path
-                    and not is_geist_journal_path(target or "")
+                    and not is_geist_journal_path(target or "", self._journal_prefixes)
                     and (target is None or self._idea_source_allowed(target))
                 ):
                     return True
@@ -1032,14 +1049,11 @@ class VaultContext:
             created on that date. Days sort by decreasing count then date.
             Notes within a day sort by their full vault-relative paths.
         """
-        journal_filter = f"WHERE NOT path GLOB '{_JOURNAL_PREFIX}*'" if exclude_journal else ""
-
         cursor = self.db.execute(
-            f"""
+            """
             SELECT DATE(created) as creation_date,
                    GROUP_CONCAT(path, char(31)) as note_paths
             FROM notes
-            {journal_filter}
             GROUP BY DATE(created)
             HAVING COUNT(*) >= ?
             ORDER BY COUNT(*) DESC
@@ -1053,7 +1067,11 @@ class VaultContext:
             if paths_str:
                 # GROUP_CONCAT has no guaranteed input order. A fresh index
                 # can observe a different directory order on the same vault.
-                paths = sorted(paths_str.split("\x1f"))
+                paths = sorted(
+                    p
+                    for p in paths_str.split("\x1f")
+                    if not exclude_journal or not is_geist_journal_path(p, self._journal_prefixes)
+                )
                 # Batch load notes for efficiency
                 notes_map = self.vault.get_notes_batch(paths)
                 # Preserve order and filter out None
@@ -1137,14 +1155,15 @@ class VaultContext:
             emb_cursor = self.db.execute(
                 """
                 SELECT note_path, embedding FROM session_embeddings
-                WHERE session_id = ? AND note_path NOT GLOB ?
+                WHERE session_id = ?
                 """,
-                (session_id, f"{_JOURNAL_PREFIX}*"),
+                (session_id,),
             )
             embeddings = [
                 decode_meaning_vector(embedding)
                 for path, embedding in emb_cursor.fetchall()
-                if self._idea_source_allowed(path)
+                if not is_geist_journal_path(path, self._journal_prefixes)
+                and self._idea_source_allowed(path)
             ]
             date_str = datetime.fromisoformat(str(session_date)).strftime("%Y-%m-%d")
             result_list.append((session_id, date_str, embeddings))
@@ -1160,6 +1179,7 @@ class VaultContext:
             config.labeling_method,
             config.n_label_terms,
             *sorted(set(self.source_eligibility.exclude_paths)),
+            *self._journal_prefixes[1:],
         ]
 
     def persist_cluster_labels(self, assignments: dict[str, str]) -> None:
@@ -1773,7 +1793,9 @@ class VaultContext:
         )
         historical: dict[str, np.ndarray] = {}
         for note_path, embedding_bytes in cursor.fetchall():
-            if not is_geist_journal_path(note_path) and self._idea_source_allowed(note_path):
+            if not is_geist_journal_path(
+                note_path, self._journal_prefixes
+            ) and self._idea_source_allowed(note_path):
                 historical[note_path] = decode_meaning_vector(embedding_bytes)
 
         if not historical or not self._user_embeddings:

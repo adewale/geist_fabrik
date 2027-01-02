@@ -2,13 +2,15 @@
 
 from datetime import datetime
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from geistfabrik.models import NoteLinkIndex
-from geistfabrik.source_eligibility import SourceEligibility
+from geistfabrik.filtering import SuggestionFilter
+from geistfabrik.models import NoteLinkIndex, Suggestion
+from geistfabrik.source_eligibility import SourceEligibility, folder_aliases
 from geistfabrik.vault_context import VaultContext
 from tests.fixtures.helpers import VaultBuilder
 
@@ -275,13 +277,19 @@ def test_folder_exclusions_follow_directory_identity(
     vault = initial.vault
     vault.config.filtering.exclude_paths = ["Work/Private/"]
     vault.config.lexical_analysis.exclude_paths.append("Work/Private/")
+    assert folder_aliases(vault.vault_path, ["Work/Private/*.md", "Work"]) == (
+        "work/PRIVATE/*.md",
+        "work/",
+    )
     vault.sync()
     ctx = VaultContext(vault, initial.session)
     assert [n.path for n in ctx.notes()] == [idea]
     assert [n.path for n in ctx.journal_notes()] == [journal]
     assert ctx.get_note(journal) is not None  # Explicit journal lookup still works.
+    assert ctx.resolve_link_target(journal) is not None
     assert ctx.get_note(template) is None
     assert not ctx.references_allowed([secret])
+    assert not ctx.references_allowed([journal])
     assert set(ctx.get_all_embeddings()) == {idea}
     assert all(len(rows) == 1 for _, _, rows in ctx.session_embeddings_by_session())
     assert {n.path for ns in ctx.notes_grouped_by_creation_date().values() for n in ns} == {idea}
@@ -289,6 +297,22 @@ def test_folder_exclusions_follow_directory_identity(
     assert counts[idea] != "{}"
     assert counts[journal] == counts[template] == counts[secret] == "{}"
     assert vault.config.filtering.exclude_paths == ["Work/Private/"]
+    boundary = SuggestionFilter(
+        vault.db, Mock(), vault.config.filtering.to_filter_config(), vault_path=vault.vault_path
+    )
+    public = Suggestion("A question", [idea], "demo")
+    assert boundary.filter_boundary(
+        [public, *(Suggestion("Hidden", [p], "demo") for p in (secret, template, journal))]
+    ) == [public]
+
+    # Changing an exclusion alone must re-evaluate a previously split source.
+    daily = builder.note("Dates", "## 2024-01-01\nApple\n## 2024-01-02\nPear", folder="templates")
+    vault.sync()
+    assert vault.get_note(f"{daily}/2024-01-01") is not None
+    vault.config.date_collection.exclude_files = ["Templates/*.md"]
+    vault.sync()
+    assert vault.get_note(daily) is not None
+    assert vault.get_note(f"{daily}/2024-01-01") is None
 
 
 def test_distinct_folders_are_not_collapsed_or_followed(tmp_path: Path) -> None:
@@ -302,3 +326,9 @@ def test_distinct_folders_are_not_collapsed_or_followed(tmp_path: Path) -> None:
     ctx = builder.build()
     assert {n.path for n in ctx.notes()} == {public, second}
     assert [n.path for n in ctx.journal_notes()] == ["geist journal/Saved.md"]
+    assert ctx.references_allowed([public])
+    assert not ctx.references_allowed(["geist journal/Saved.md"])
+    boundary = SuggestionFilter(ctx.db, Mock(), vault_path=tmp_path)
+    keep = Suggestion("Idea", [public], "demo")
+    saved = Suggestion("Old session", ["geist journal/Saved.md"], "demo")
+    assert boundary.filter_boundary([keep, saved]) == [keep]

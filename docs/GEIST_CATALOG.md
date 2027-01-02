@@ -457,6 +457,7 @@ All geists have comprehensive tests that:
 
 **Behaviour**:
 - `notes()`, `neighbours()`, `backlinks()`, `outgoing_links()`, `graph_neighbours()`, `hubs()`, `orphans()`, `recent_notes()`, `old_notes()`, `random_notes()`, `unlinked_pairs()`, `get_clusters()`, `get_all_embeddings()`, `surprisal_scores()`, `neighbour_churn()` and `session_embeddings_by_session()` never return or count journal notes. Vault functions built on them (for example `contrarian_to`, `sample_notes`) inherit this.
+- The suggestion boundary rejects references to saved sessions, including alternate spellings that resolve to the same journal folder. A distinct folder on a case-sensitive volume remains available.
 - Journal notes are dropped *before* any top-N cut, so they cannot crowd out user notes.
 - Explicit access still works: `get_note(path)`, `get_embedding(path)` and `resolve_link_target()` return a journal note when asked for it, so a user's own link to a session note still resolves.
 - `notes_excluding_journal()` is kept as an alias of `notes()` for older geists.

@@ -425,7 +425,7 @@ def analyze_word_bursts(
         return []
     with owned_transaction(vault.db, "word-burst analysis"):
         metadata = dict(vault.db.execute("SELECT key, value FROM lexical_meta"))
-        expected_policy = extraction_policy(vault.config.lexical_analysis)
+        expected_policy = extraction_policy(vault.lexical_options())
         if metadata.get("policy") != expected_policy:
             stats.reason = "requires_sync"
             return []
@@ -444,7 +444,8 @@ def analyze_word_bursts(
         ]
         boundary = vault.config.filtering
         eligibility = SourceEligibility(
-            tuple(boundary.exclude_paths) if boundary.boundary_enabled else ()
+            tuple(boundary.exclude_paths) if boundary.boundary_enabled else (),
+            root=vault.vault_path,
         )
         identity.append(sorted(set(eligibility.exclude_paths)))
         vault.db.create_function("geist_source_allowed", 2, eligibility.allows, deterministic=True)
