@@ -85,6 +85,12 @@ date_collection:
   `test` command. Treat it as an output-reference filter, not an access-control or
   redaction boundary.
 
+Directory exclusions follow the vault filesystem. If `Templates/` and
+`templates/` name the same directory, both spellings are excluded. The same rule
+applies to `geist journal/` and literal folders in configured exclusions. Distinct
+folders on a case-sensitive volume stay distinct. A symlink to another folder
+does not make that folder an alias.
+
 ## Notes on divergence from the spec
 
 A few spec keys are deliberately not config-driven (see `SPEC_STATUS.md`):
