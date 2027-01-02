@@ -17,6 +17,11 @@ The candidate runtime is `55ae41a`. Only `embeddings.py` and `commands/invoke.py
 change runtime behavior. Filtering rules, numerical operations, selection seeds,
 model files and dependency lock are unchanged.
 
+The measurements below are pinned to that original runtime. Later topic-branch
+changes and their separate integration verification are recorded in
+[the stack merge report](PERFORMANCE_STACK_MERGE.md). Reproduce the original
+measurements from commit `ea538d8`, whose runtime matches `55ae41a`.
+
 ## Verification method
 
 The runner executes the production `InvokeCommand.run()` path with the real
@@ -115,8 +120,9 @@ runs overlapped validation and are excluded from these measurements.
 
 ## Reproduction
 
-On Linux, install the locked dependencies and materialize Git LFS model files in
-both checkouts. Run after other validation and CPU-intensive jobs finish:
+On Linux, use candidate checkout `ea538d8` for the original measurements. Install
+the locked dependencies and materialize Git LFS model files in both checkouts.
+Run after other validation and CPU-intensive jobs finish:
 
 ```sh
 git worktree add --detach ../filter-reference 2de0ac95610417ad3229551c12e6302662d90ffd

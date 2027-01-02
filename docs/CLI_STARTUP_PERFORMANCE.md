@@ -11,6 +11,10 @@ parsing finishes before command resolution. `BaseCommand` imports `Session` and
 `__all__`, discovery through `dir()`, and static type checking remain supported.
 Import errors still propagate when a caller requests the affected functionality.
 
+These measurements remain pinned to the original runtime. See the
+[stack merge report](PERFORMANCE_STACK_MERGE.md) for validation after integrating
+the later topic-branch changes.
+
 ## Lessons applied
 
 The sources are RoteFabrik's
@@ -89,7 +93,8 @@ added. Its observations are retained but excluded from the table above.
 
 ## Reproduction
 
-On Linux, from this checkout with the locked dependencies installed:
+On Linux, use candidate checkout `2de0ac9` with the locked dependencies installed
+to reproduce the original timing table:
 
 ```sh
 git worktree add --detach ../geist-reference 529c1271ee3d5209113f53fc69e4d62b844f3cde
