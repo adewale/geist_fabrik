@@ -7,7 +7,6 @@ from pathlib import Path
 
 from ..config import MAX_SESSION_SUGGESTIONS
 from ..config_loader import GeistFabrikConfig, save_config
-from ..embeddings import EmbeddingComputer
 from ..filtering import FilteringReport, SuggestionFilter, select_suggestions
 from ..geist_executor import GeistExecutor
 from ..geist_status import GeistStatusStore
@@ -515,13 +514,14 @@ class InvokeCommand(BaseCommand):
             return suggestions, None
 
         assert self._vault is not None  # Set in execute()
-        embedding_computer = EmbeddingComputer()
+        assert self._session is not None  # Set in setup_execution_context()
         config = getattr(self, "_config", None)
         filter_config = config.filtering.to_filter_config() if config else None
-        suggestion_filter = SuggestionFilter(
-            self._vault.db, embedding_computer, config=filter_config
-        )
-        filtered, report = suggestion_filter.filter_all_with_report(suggestions, session_date)
+        with self._session.computer.share_model() as embedding_computer:
+            suggestion_filter = SuggestionFilter(
+                self._vault.db, embedding_computer, config=filter_config
+            )
+            filtered, report = suggestion_filter.filter_all_with_report(suggestions, session_date)
         self.print(f"Filtered to {len(filtered)} suggestions")
         return filtered, report
 

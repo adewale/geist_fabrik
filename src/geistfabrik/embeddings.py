@@ -172,8 +172,20 @@ class EmbeddingComputer:
         """
         self.model_name = model_name
         self._model: EmbeddingModel | None = model
+        self._model_source: EmbeddingComputer | None = None
         self.device: str | None = None  # Will be set on first model access
         self.text_cache = TextEmbeddingCache()
+
+    def share_model(self) -> "EmbeddingComputer":
+        """Borrow this model lazily with a fresh, independently owned text cache.
+
+        Cached texts must not cross phase boundaries: removing a hit from an
+        encode batch can change padding and numerical decisions. The borrower
+        pins the model on first use and closing it leaves the source untouched.
+        """
+        borrower = EmbeddingComputer(self.model_name)
+        borrower._model_source = self
+        return borrower
 
     def _detect_device(self) -> str:
         """Detect best available device for model inference.
@@ -205,6 +217,9 @@ class EmbeddingComputer:
 
         Auto-detects best available device (CUDA > MPS > CPU).
         """
+        if self._model is None and self._model_source is not None:
+            self._model = self._model_source.model
+            self.device = self._model_source.device
         if self._model is None:
             # Detect device if not already set
             if self.device is None:
